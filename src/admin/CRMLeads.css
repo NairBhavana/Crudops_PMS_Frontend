@@ -1,0 +1,229 @@
+.crm-page {
+    padding: 25px;
+}
+
+.crm-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.crm-heading h1 {
+    margin: 0 0 4px;
+    font-size: 24px;
+    color: #1e293b;
+}
+
+.crm-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.crm-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.crm-search {
+    padding: 9px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 14px;
+    min-width: 200px;
+    background: #fff;
+}
+
+.crm-add-btn {
+    padding: 9px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #8b65c5;
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.crm-add-btn:hover {
+    background: #7a55b3;
+}
+
+.crm-add-btn:focus-visible,
+.crm-input:focus-visible,
+.crm-select:focus-visible,
+.crm-search:focus-visible {
+    outline: 2px solid #8b65c5;
+    outline-offset: 1px;
+}
+
+/* ---------- Table ---------- */
+
+.crm-table-wrapper {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow-x: auto;
+}
+
+.crm-table {
+    width: 100%;
+    min-width: 960px;
+    border-collapse: collapse;
+}
+
+.crm-table th {
+    text-align: left;
+    padding: 12px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+.crm-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+
+.crm-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.crm-empty {
+    text-align: center;
+    color: #64748b;
+    padding: 32px 14px !important;
+}
+
+/* ---------- Inputs ---------- */
+
+.crm-input,
+.crm-select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 14px;
+    background: #fff;
+    color: #1e293b;
+    box-sizing: border-box;
+}
+
+.crm-add-person {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.crm-mini-btn {
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    border-radius: 8px;
+    width: 32px;
+    height: 34px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.crm-mini-btn.save {
+    background: #eaf8f0;
+    color: #29966a;
+    border-color: #bfe6d3;
+}
+
+.crm-row-actions {
+    width: 48px;
+    text-align: center;
+}
+
+.crm-delete-btn {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 16px;
+    opacity: 0.6;
+}
+
+.crm-delete-btn:hover {
+    opacity: 1;
+}
+
+/* ---------- Status colouring ---------- */
+
+.crm-badge {
+    font-weight: 600;
+    border-color: transparent;
+}
+
+/* Lead status */
+.lead-new { background: #edf5ff; color: #3978c5; }
+.lead-contacted { background: #e9f8f8; color: #278f9a; }
+.lead-qualified { background: #f3edff; color: #8b65c5; }
+.lead-follow-up { background: #fff7e6; color: #c18a22; }
+.lead-negotiation { background: #fff0ec; color: #d16b54; }
+.lead-on-hold { background: #f1f5f9; color: #64748b; }
+.lead-won { background: #eaf8f0; color: #29966a; }
+.lead-lost { background: #fdecec; color: #c0392b; }
+
+/* Proposal status */
+.proposal-not-started { background: #f1f5f9; color: #64748b; }
+.proposal-in-preparation { background: #fff7e6; color: #c18a22; }
+.proposal-sent { background: #edf5ff; color: #3978c5; }
+.proposal-under-review { background: #f3edff; color: #8b65c5; }
+.proposal-revision-requested { background: #fff0ec; color: #d16b54; }
+.proposal-accepted { background: #eaf8f0; color: #29966a; }
+.proposal-rejected { background: #fdecec; color: #c0392b; }
+
+/* ---------- Mobile: stack rows as cards ---------- */
+
+@media (max-width: 768px) {
+    .crm-page {
+        padding: 16px;
+    }
+
+    .crm-table {
+        min-width: 0;
+    }
+
+    .crm-table thead {
+        display: none;
+    }
+
+    .crm-table,
+    .crm-table tbody,
+    .crm-table tr,
+    .crm-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .crm-table tr {
+        padding: 12px 0;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .crm-table td {
+        border: none;
+        padding: 6px 14px;
+    }
+
+    .crm-table td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 12px;
+        color: #64748b;
+        margin-bottom: 4px;
+    }
+
+    .crm-row-actions {
+        text-align: right;
+    }
+}

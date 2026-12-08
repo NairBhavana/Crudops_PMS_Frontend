@@ -1,0 +1,68 @@
+/* Light theme for the Client Project Details page (pd-* classes) */
+
+/* Page background */
+body:has(.pd-overview-hero, .pd-task-table, [class*="cpd-"]),
+main[class*="pd-"],
+main:has([class*="pd-"]) {
+    color-scheme: light !important;
+    background: #ffffff !important;
+    color: #292929;
+}
+
+/* Sections, cards and panels */
+main .pd-overview-hero,
+main .pd-overview-detail,
+main .pd-progress-section,
+main .pd-task-overview-panel,
+main .pd-chart-panel,
+main .pd-task-count-row > div,
+main .pd-task-table-wrapper,
+main .pd-task-table,
+main .pd-task-table tr,
+main .pd-task-table td,
+main [class*="section-card"],
+main [class*="pd-card"],
+main [class*="pd-tabs"] {
+    background: #ffffff !important;
+    border-color: #e5eaf2 !important;
+}
+
+main .pd-task-table th {
+    background: #f8f9fb !important;
+    color: #4b5568 !important;
+    border-color: #e5eaf2 !important;
+}
+
+main .pd-donut-inner {
+    background: #ffffff !important;
+}
+
+/* Headings and main text */
+main h1,
+main h2,
+main h3,
+main .pd-detail-heading span,
+main .pd-detail-main-value,
+main .pd-donut-inner strong,
+main .pd-chart-legend strong,
+main .pd-task-count-row strong,
+main .pd-task-table td,
+main .pd-task-table td strong {
+    color: #263247 !important;
+}
+
+/* Secondary text */
+main .pd-overview-content p,
+main .pd-task-overview-heading p,
+main .pd-detail-main-value span,
+main .pd-donut-inner span,
+main .pd-chart-legend span,
+main .pd-task-count-row span {
+    color: #68758a !important;
+}
+
+/* Assigned member chips */
+main .pd-member-name-list span {
+    background: #f4f6f9 !important;
+    color: #344563 !important;
+}

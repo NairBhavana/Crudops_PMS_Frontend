@@ -1,0 +1,1430 @@
+/* =====================================================
+   ATTENDANCE — PREMIUM GLOBAL ADMIN THEME
+   Light: Lavender / White / Indigo / Golden Yellow
+   Dark: Deep Navy / Indigo / Golden Yellow
+===================================================== */
+
+.attendance-page {
+    --at-bg: #f5f4fb;
+    --at-surface: #ffffff;
+    --at-surface-solid: #ffffff;
+    --at-surface-hover: #f0eef9;
+    --at-input: #ffffff;
+
+    --at-text: #292744;
+    --at-secondary: #5e5b78;
+    --at-muted: #89869f;
+    --at-border: #e8e5f1;
+
+    --at-amber: #f5c400;
+    --at-amber-hover: #e5b600;
+    --at-amber-soft: rgba(245, 196, 0, .15);
+
+    --at-indigo: #6259c9;
+    --at-indigo-soft: #efedfb;
+
+    --at-green: #15966d;
+    --at-green-soft: #e9f8f1;
+
+    --at-red: #d95d68;
+    --at-red-soft: #fff0f0;
+
+    --at-orange: #d98a32;
+    --at-orange-soft: #fff6e8;
+
+    --at-blue: #4774c7;
+    --at-blue-soft: #edf2ff;
+
+    --at-shadow: 0 3px 14px rgba(48, 42, 92, .055);
+    --at-menu-shadow: 0 12px 32px rgba(48, 42, 92, .16);
+
+    width: 100%;
+    min-height: 100%;
+    padding: 18px 24px 26px;
+    color: var(--at-text);
+    background: transparent;
+    box-sizing: border-box;
+    transition: color .2s ease, background .2s ease;
+}
+
+[data-theme="dark"] .attendance-page,
+.admin-dashboard-content[data-theme="dark"] .attendance-page {
+    --at-bg: #151827;
+    --at-surface: #20243a;
+    --at-surface-solid: #20243a;
+    --at-surface-hover: #2a2f49;
+    --at-input: #191d30;
+
+    --at-text: #f1f0fa;
+    --at-secondary: #c3c1d7;
+    --at-muted: #9290aa;
+    --at-border: rgba(176, 170, 220, .15);
+
+    --at-amber: #f5c400;
+    --at-amber-hover: #e5b600;
+    --at-amber-soft: rgba(245, 196, 0, .13);
+
+    --at-indigo: #a29af5;
+    --at-indigo-soft: rgba(130, 117, 235, .15);
+
+    --at-green: #45c99b;
+    --at-green-soft: rgba(69, 201, 155, .12);
+
+    --at-red: #f08089;
+    --at-red-soft: rgba(240, 128, 137, .12);
+
+    --at-orange: #f0a45c;
+    --at-orange-soft: rgba(240, 164, 92, .12);
+
+    --at-blue: #8eafff;
+    --at-blue-soft: rgba(103, 139, 220, .14);
+
+    --at-shadow: 0 5px 20px rgba(0, 0, 0, .15);
+    --at-menu-shadow: 0 14px 34px rgba(0, 0, 0, .4);
+}
+
+.attendance-page *,
+.attendance-page *::before,
+.attendance-page *::after {
+    box-sizing: border-box;
+}
+
+/* PAGE HEADER */
+
+.attendance-page-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 16px;
+}
+
+.attendance-eyebrow {
+    color: var(--at-indigo);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+}
+
+.attendance-page-heading h1 {
+    margin: 4px 0;
+    font-size: 24px;
+    font-weight: 780;
+    color: var(--at-text);
+}
+
+.attendance-page-heading p {
+    margin: 0;
+    color: var(--at-muted);
+    font-size: 12px;
+}
+
+/* SHARED FORM CONTROLS */
+
+.attendance-editor label {
+    color: var(--at-secondary);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.attendance-calendar-controls select,
+.attendance-editor select,
+.attendance-editor input {
+    width: 100%;
+    min-height: 35px;
+    padding: 7px 10px;
+    border: 1px solid var(--at-border);
+    border-radius: 8px;
+    background: var(--at-input);
+    color: var(--at-text);
+    font: inherit;
+    font-size: 12px;
+    outline: none;
+}
+
+.attendance-calendar-controls select:focus,
+.attendance-editor select:focus,
+.attendance-editor input:focus {
+    border-color: var(--at-indigo);
+    box-shadow: 0 0 0 3px var(--at-indigo-soft);
+}
+
+/* ALERTS */
+
+.attendance-error,
+.attendance-success {
+    margin-bottom: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.attendance-error {
+    border: 1px solid var(--at-border);
+    background: var(--at-red-soft);
+    color: var(--at-red);
+}
+
+.attendance-success {
+    border: 1px solid var(--at-border);
+    background: var(--at-green-soft);
+    color: var(--at-green);
+}
+
+.attendance-state {
+    padding: 55px 16px;
+    color: var(--at-muted);
+    text-align: center;
+    font-size: 13px;
+}
+
+/* AVATAR */
+
+.attendance-avatar {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--at-amber-soft);
+    color: var(--at-secondary);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.attendance-avatar.small {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+}
+
+/* CALENDAR CARD */
+
+.attendance-calendar-card {
+    width: min(760px, 100%);
+    padding: 15px 17px;
+    border: 1px solid var(--at-border);
+    border-radius: 12px;
+    background: var(--at-surface);
+    box-shadow: var(--at-shadow);
+}
+
+.attendance-calendar-topline {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.attendance-calendar-topline h2 {
+    margin: 0 0 3px;
+    font-size: 15px;
+    color: var(--at-text);
+}
+
+.attendance-calendar-topline p {
+    margin: 0;
+    color: var(--at-muted);
+    font-size: 10px;
+}
+
+.attendance-loading-label {
+    color: var(--at-indigo);
+    font-size: 10px;
+}
+
+/* EMPLOYEE SWITCHER (INSIDE CARD) */
+
+.attendance-employee-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.attendance-step-button {
+    width: 36px;
+    height: 44px;
+    flex-shrink: 0;
+    border: 1px solid var(--at-border);
+    border-radius: 9px;
+    background: var(--at-surface-hover);
+    color: var(--at-secondary);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.attendance-step-button:hover:not(:disabled) {
+    background: var(--at-amber);
+    border-color: var(--at-amber);
+    color: #292744;
+}
+
+.attendance-step-button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.attendance-employee-count {
+    flex-shrink: 0;
+    padding: 0 4px;
+    color: var(--at-muted);
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.attendance-picker {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+.attendance-picker-trigger {
+    width: 100%;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 12px 5px 8px;
+    border: 1px solid var(--at-border);
+    border-radius: 9px;
+    background: var(--at-input);
+    color: var(--at-text);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .15s, box-shadow .15s;
+}
+
+.attendance-picker-trigger:hover,
+.attendance-picker-trigger.open {
+    border-color: var(--at-indigo);
+}
+
+.attendance-picker-trigger.open {
+    box-shadow: 0 0 0 3px var(--at-indigo-soft);
+}
+
+.attendance-picker-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+    flex: 1;
+}
+
+.attendance-picker-text strong {
+    color: var(--at-text);
+    font-size: 12px;
+    font-weight: 750;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.attendance-picker-text small {
+    color: var(--at-muted);
+    font-size: 10px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.attendance-picker-chevron {
+    flex-shrink: 0;
+    color: var(--at-muted);
+    font-size: 12px;
+    transition: transform .2s ease;
+}
+
+.attendance-picker-trigger.open .attendance-picker-chevron {
+    transform: rotate(180deg);
+}
+
+.attendance-picker-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    z-index: 30;
+    padding: 8px;
+    border: 1px solid var(--at-border);
+    border-radius: 11px;
+    background: var(--at-surface-solid);
+    box-shadow: var(--at-menu-shadow);
+}
+
+.attendance-picker-search {
+    width: 100%;
+    min-height: 34px;
+    padding: 6px 10px;
+    margin-bottom: 6px;
+    border: 1px solid var(--at-border);
+    border-radius: 8px;
+    background: var(--at-input);
+    color: var(--at-text);
+    font: inherit;
+    font-size: 12px;
+    outline: none;
+}
+
+.attendance-picker-search:focus {
+    border-color: var(--at-indigo);
+    box-shadow: 0 0 0 3px var(--at-indigo-soft);
+}
+
+.attendance-picker-menu ul {
+    /* Four employee rows are visible; additional employees scroll inside the menu. */
+    max-height: 168px;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    list-style: none;
+}
+
+.attendance-picker-menu ul li {
+    min-width: 0;
+}
+
+.attendance-picker-option {
+    width: 100%;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 8px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--at-text);
+    text-align: left;
+    cursor: pointer;
+}
+
+.attendance-picker-option:hover {
+    background: var(--at-surface-hover);
+}
+
+.attendance-picker-option.active {
+    background: var(--at-indigo-soft);
+}
+
+.attendance-picker-check {
+    flex-shrink: 0;
+    color: var(--at-indigo);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.attendance-picker-empty {
+    padding: 16px 8px;
+    color: var(--at-muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+/* MONTH STATS (INSIDE CARD) */
+
+.attendance-stat-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.attendance-stat-chip {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: var(--at-surface-hover);
+}
+
+.attendance-stat-chip strong {
+    font-size: 14px;
+    color: var(--at-text);
+}
+
+.attendance-stat-chip span {
+    color: var(--at-muted);
+    font-size: 10px;
+}
+
+.attendance-stat-chip.present {
+    background: var(--at-green-soft);
+}
+
+.attendance-stat-chip.present strong {
+    color: var(--at-green);
+}
+
+.attendance-stat-chip.holiday {
+    background: var(--at-red-soft);
+}
+
+.attendance-stat-chip.holiday strong {
+    color: var(--at-red);
+}
+
+/* CALENDAR CONTROLS */
+
+.attendance-calendar-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.attendance-month-controls {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.attendance-month-controls h3 {
+    min-width: 112px;
+    margin: 0;
+    text-align: center;
+    font-size: 13px;
+    color: var(--at-text);
+}
+
+.attendance-month-controls button {
+    width: 27px;
+    height: 27px;
+    border: 1px solid var(--at-border);
+    border-radius: 7px;
+    background: var(--at-surface-hover);
+    color: var(--at-secondary);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.attendance-month-controls button:hover {
+    background: var(--at-amber);
+    border-color: var(--at-amber);
+    color: #292744;
+}
+
+.attendance-calendar-controls select {
+    width: 88px;
+    min-height: 29px;
+    padding: 4px 7px;
+}
+
+/* CALENDAR GRID */
+
+.attendance-weekdays,
+.attendance-calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+}
+
+.attendance-weekdays {
+    margin-bottom: 4px;
+}
+
+.attendance-weekdays div {
+    padding: 5px 0;
+    color: var(--at-muted);
+    font-size: 9px;
+    font-weight: 750;
+    text-align: center;
+}
+
+.attendance-calendar-grid {
+    grid-auto-rows: minmax(48px, auto);
+}
+
+.attendance-calendar-empty {
+    min-height: 48px;
+}
+
+/* CALENDAR DAY */
+
+.attendance-day {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 3px;
+    padding: 5px 7px;
+    border: 1px solid var(--at-border);
+    border-radius: 7px;
+    background: var(--at-surface);
+    color: var(--at-secondary);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .15s, box-shadow .15s, background .15s;
+}
+
+.attendance-day:hover {
+    border-color: var(--at-indigo);
+    background: var(--at-surface-hover);
+}
+
+.attendance-day-number {
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.attendance-day small {
+    font-size: 8px;
+    font-weight: 700;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+.attendance-day.present {
+    border-color: rgba(21, 150, 109, .35);
+    background: var(--at-green-soft);
+    color: var(--at-green);
+}
+
+.attendance-day.present small {
+    color: var(--at-green);
+}
+
+.attendance-day.holiday {
+    border-color: rgba(217, 93, 104, .35);
+    background: var(--at-red-soft);
+    color: var(--at-red);
+}
+
+.attendance-day.holiday small {
+    color: var(--at-red);
+}
+
+.attendance-day.leave {
+    border-color: rgba(217, 138, 50, .35);
+    background: var(--at-orange-soft);
+    color: var(--at-orange);
+}
+
+.attendance-day.leave small {
+    color: var(--at-orange);
+}
+
+.attendance-day.selected {
+    outline: 2px solid var(--at-amber);
+    outline-offset: 1px;
+}
+
+.attendance-day.today .attendance-day-number::after {
+    content: " · Today";
+    color: var(--at-indigo);
+    font-size: 8px;
+    font-weight: 600;
+}
+
+/* CALENDAR LEGEND */
+
+.attendance-calendar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    padding: 10px 0 1px;
+}
+
+.attendance-calendar-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--at-muted);
+    font-size: 9px;
+}
+
+.attendance-calendar-legend i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.legend-present {
+    background: var(--at-green);
+}
+
+.legend-holiday {
+    background: var(--at-red);
+}
+
+.legend-leave {
+    background: var(--at-orange);
+}
+
+/* ATTENDANCE EDITOR */
+
+.attendance-editor {
+    margin-top: 13px;
+    padding: 13px;
+    border: 1px solid var(--at-border);
+    border-radius: 10px;
+    background: var(--at-surface-hover);
+}
+
+.attendance-editor-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.attendance-editor-heading span {
+    color: var(--at-indigo);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.attendance-editor-heading h3 {
+    margin: 3px 0 0;
+    font-size: 13px;
+    color: var(--at-text);
+}
+
+.attendance-cancel {
+    border: 0;
+    background: transparent;
+    color: var(--at-muted);
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.attendance-editor-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.attendance-editor-fields > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.attendance-fixed-note,
+.attendance-company-holiday-note,
+.attendance-editor-hint {
+    color: var(--at-red);
+    font-size: 10px;
+}
+
+.attendance-company-holiday-note {
+    margin: 5px 0;
+    color: var(--at-green);
+    font-weight: 700;
+}
+
+.attendance-editor-hint {
+    color: var(--at-muted);
+}
+
+/* EDITOR BUTTONS */
+
+.attendance-editor-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.attendance-editor-actions button {
+    min-height: 32px;
+    padding: 7px 12px;
+    border: 0;
+    border-radius: 7px;
+    background: var(--at-amber);
+    color: #292744;
+    font-size: 10px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.attendance-editor-actions button:hover {
+    background: var(--at-amber-hover);
+}
+
+.attendance-editor-actions button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.attendance-editor-actions .attendance-danger-button {
+    background: var(--at-red-soft);
+    color: var(--at-red);
+}
+
+.attendance-editor-actions .attendance-danger-button:hover {
+    background: var(--at-red);
+    color: #fff;
+}
+
+/* COMPANY HOLIDAY FORM */
+
+.attendance-company-holiday-form {
+    margin-top: 13px;
+    padding-top: 12px;
+    border-top: 1px solid var(--at-border);
+}
+
+.attendance-company-holiday-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--at-text);
+}
+
+.attendance-company-holiday-form > p {
+    margin: 4px 0 9px;
+    color: var(--at-muted);
+    font-size: 10px;
+}
+
+/* ATTENDANCE + LEAVE LAYOUT */
+
+.attendance-content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(310px, .9fr);
+    gap: 18px;
+    /* Both panels share the same grid-row height.
+       The calendar keeps its original natural height and dimensions. */
+    align-items: stretch;
+}
+
+.attendance-content-grid > .attendance-calendar-card {
+    min-width: 0;
+}
+
+/* LEAVE PANELS */
+
+.leave-management-panel,
+.leave-application-card {
+    background: var(--at-surface);
+    border: 1px solid var(--at-border);
+    border-radius: 14px;
+    padding: 18px;
+    min-width: 0;
+    box-shadow: var(--at-shadow);
+}
+
+/* Match the Leave Management panel to the calendar's actual height.
+   Do not assign a fixed pixel height: the calendar remains unchanged. */
+.attendance-content-grid > .leave-management-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.leave-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.leave-eyebrow {
+    font-size: 10px;
+    letter-spacing: .1em;
+    font-weight: 800;
+    color: var(--at-indigo);
+}
+
+.leave-panel-heading h2,
+.leave-application-card h2 {
+    font-size: 18px;
+    margin: 5px 0;
+    color: var(--at-text);
+}
+
+.leave-panel-heading p,
+.leave-application-card p {
+    font-size: 12px;
+    color: var(--at-muted);
+    margin: 0;
+}
+
+.leave-refresh-button {
+    border: 1px solid var(--at-border);
+    background: var(--at-surface-hover);
+    border-radius: 8px;
+    width: 34px;
+    height: 34px;
+    font-size: 21px;
+    color: var(--at-secondary);
+    cursor: pointer;
+}
+
+.leave-refresh-button:hover {
+    border-color: var(--at-indigo);
+    color: var(--at-indigo);
+}
+
+/* LEAVE FILTERS */
+
+.leave-filter-tabs {
+    display: flex;
+    gap: 4px;
+    margin: 18px 0 12px;
+    padding: 4px;
+    background: var(--at-surface-hover);
+    border-radius: 9px;
+    overflow-x: auto;
+}
+
+.leave-filter-tabs button {
+    border: 0;
+    background: transparent;
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--at-muted);
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.leave-filter-tabs button.active {
+    background: var(--at-surface);
+    color: var(--at-indigo);
+    box-shadow: var(--at-shadow);
+}
+
+/* LEAVE COUNTS */
+
+.leave-count-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--at-muted);
+    padding: 2px 1px 10px;
+    border-bottom: 1px solid var(--at-border);
+}
+
+.leave-count-row strong {
+    color: var(--at-text);
+    font-size: 14px;
+}
+
+/* LEAVE REQUEST LIST */
+
+.leave-request-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    /* Use only the space available inside the matched-height panel. */
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 10px 5px 2px 0;
+}
+
+.leave-request-card {
+    border: 1px solid var(--at-border);
+    border-radius: 11px;
+    padding: 12px;
+    background: var(--at-surface);
+}
+
+.leave-request-top {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.leave-employee-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--at-indigo-soft);
+    color: var(--at-indigo);
+    font-size: 13px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.leave-employee-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+}
+
+.leave-employee-info strong {
+    font-size: 12px;
+    color: var(--at-text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.leave-employee-info span {
+    font-size: 10px;
+    color: var(--at-muted);
+}
+
+/* LEAVE STATUS */
+
+.leave-status-pill {
+    font-size: 9px;
+    font-weight: 800;
+    padding: 5px 7px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.leave-status-pill.pending {
+    background: var(--at-amber-soft);
+    color: var(--at-orange);
+}
+
+.leave-status-pill.approved {
+    background: var(--at-green-soft);
+    color: var(--at-green);
+}
+
+.leave-status-pill.rejected {
+    background: var(--at-red-soft);
+    color: var(--at-red);
+}
+
+.leave-status-pill.cancelled {
+    background: var(--at-surface-hover);
+    color: var(--at-muted);
+}
+
+/* LEAVE DETAILS */
+
+.leave-request-type {
+    font-size: 11px;
+    font-weight: 750;
+    color: var(--at-text);
+    margin: 12px 0 4px;
+}
+
+.leave-request-dates {
+    font-size: 11px;
+    color: var(--at-secondary);
+    font-weight: 650;
+}
+
+.leave-request-dates span {
+    font-weight: 400;
+    color: var(--at-muted);
+    padding: 0 3px;
+}
+
+.leave-request-reason {
+    font-size: 11px !important;
+    line-height: 1.5;
+    color: var(--at-muted) !important;
+    margin: 8px 0 0 !important;
+    overflow-wrap: anywhere;
+}
+
+.leave-decision-remarks {
+    font-size: 10px;
+    color: var(--at-secondary);
+    background: var(--at-surface-hover);
+    border-radius: 6px;
+    padding: 7px;
+    margin: 8px 0 0;
+}
+
+/* LEAVE REVIEW */
+
+.leave-review-actions {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--at-border);
+}
+
+.leave-review-actions textarea,
+.leave-application-form textarea,
+.leave-application-form input,
+.leave-application-form select {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid var(--at-border);
+    border-radius: 7px;
+    padding: 9px;
+    font: inherit;
+    font-size: 11px;
+    color: var(--at-text);
+    background: var(--at-input);
+    resize: vertical;
+}
+
+.leave-review-actions textarea::placeholder,
+.leave-application-form textarea::placeholder,
+.leave-application-form input::placeholder {
+    color: var(--at-muted);
+}
+
+.leave-review-actions textarea:focus,
+.leave-application-form textarea:focus,
+.leave-application-form input:focus,
+.leave-application-form select:focus {
+    outline: none;
+    border-color: var(--at-indigo);
+    box-shadow: 0 0 0 3px var(--at-indigo-soft);
+}
+
+.leave-review-actions > div {
+    display: flex;
+    gap: 7px;
+    margin-top: 8px;
+}
+
+/* LEAVE ACTION BUTTONS */
+
+.leave-approve-button,
+.leave-reject-button,
+.leave-apply-button {
+    border: 0;
+    border-radius: 7px;
+    padding: 8px 12px;
+    font-size: 11px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.leave-approve-button {
+    background: var(--at-green);
+    color: #fff;
+}
+
+.leave-approve-button:hover {
+    filter: brightness(.94);
+}
+
+.leave-reject-button {
+    background: var(--at-red-soft);
+    color: var(--at-red);
+}
+
+.leave-reject-button:hover {
+    background: var(--at-red);
+    color: #fff;
+}
+
+.leave-approve-button:disabled,
+.leave-reject-button:disabled,
+.leave-apply-button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+/* EMPTY STATES */
+
+.leave-empty-state {
+    padding: 28px 8px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--at-muted);
+}
+
+.leave-panel-footnote {
+    flex: 0 0 auto;
+    font-size: 10px;
+    line-height: 1.5;
+    color: var(--at-muted);
+    border-top: 1px solid var(--at-border);
+    margin-top: 12px;
+    padding-top: 10px;
+}
+
+/* INLINE MESSAGES */
+
+.leave-inline-error,
+.leave-inline-success {
+    padding: 8px 10px;
+    border-radius: 7px;
+    font-size: 11px;
+    margin: 9px 0;
+}
+
+.leave-inline-error {
+    background: var(--at-red-soft);
+    color: var(--at-red);
+}
+
+.leave-inline-success {
+    background: var(--at-green-soft);
+    color: var(--at-green);
+}
+
+/* LEAVE APPLICATION */
+
+.leave-application-card {
+    max-width: 560px;
+}
+
+.leave-application-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.leave-application-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--at-secondary);
+}
+
+.leave-date-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.leave-apply-button {
+    background: var(--at-amber);
+    color: #292744;
+    padding: 11px 15px;
+}
+
+.leave-apply-button:hover {
+    background: var(--at-amber-hover);
+}
+
+/* EMPLOYEE SELF-SERVICE */
+
+.employee-attendance-content-grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(300px, .85fr);
+}
+
+.employee-self-calendar-card {
+    width: 100%;
+    max-width: none;
+}
+
+.employee-attendance-day {
+    cursor: default;
+    min-height: 48px;
+}
+
+.employee-calendar-note {
+    margin: 12px 0 0;
+    color: var(--at-muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.employee-attendance-content-grid > .leave-application-card {
+    width: 100%;
+    max-width: none;
+    align-self: start;
+}
+
+/* TABLET */
+
+@media (max-width: 1050px) {
+    .attendance-content-grid,
+    .employee-attendance-content-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .attendance-content-grid > .leave-management-panel {
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+    }
+
+    .attendance-content-grid > .leave-management-panel .leave-request-list {
+        flex: initial;
+        min-height: auto;
+        max-height: 610px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+    .attendance-page {
+        padding: 15px 12px 22px;
+    }
+
+    .attendance-page-heading {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .attendance-calendar-card {
+        width: 100%;
+        padding: 12px;
+    }
+
+    .attendance-calendar-grid {
+        grid-auto-rows: minmax(43px, auto);
+        gap: 4px;
+    }
+
+    .attendance-calendar-empty {
+        min-height: 43px;
+    }
+
+    .attendance-day {
+        padding: 4px 5px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 520px) {
+    .leave-management-panel,
+    .leave-application-card {
+        padding: 13px;
+    }
+
+    .leave-date-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .attendance-employee-count {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .attendance-calendar-topline {
+        flex-direction: column;
+    }
+
+    .attendance-weekdays,
+    .attendance-calendar-grid {
+        gap: 3px;
+    }
+
+    .attendance-calendar-grid {
+        grid-auto-rows: minmax(39px, auto);
+    }
+
+    .attendance-calendar-empty {
+        min-height: 39px;
+    }
+
+    .attendance-day {
+        padding: 4px 3px;
+        border-radius: 5px;
+    }
+
+    .attendance-day-number {
+        font-size: 10px;
+    }
+
+    .attendance-day small {
+        font-size: 7px;
+    }
+
+    .attendance-day.today .attendance-day-number::after {
+        content: "";
+    }
+
+    .attendance-editor-fields {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =====================================================
+   FINAL OVERRIDE — COMPACT, MATCHED ATTENDANCE + LEAVE CARDS
+   Desktop: both cards use the same reduced height; leave requests scroll
+   Tablet/mobile: cards return to natural height and stack vertically
+===================================================== */
+
+.attendance-content-grid {
+    align-items: stretch;
+}
+
+.attendance-content-grid > .attendance-calendar-card,
+.attendance-content-grid > .leave-management-panel {
+    height: 620px;
+    min-height: 620px;
+    max-height: 620px;
+    min-width: 0;
+}
+
+.attendance-content-grid > .attendance-calendar-card {
+    width: 100%;
+    padding: 12px 14px;
+    overflow-y: auto;
+}
+
+.attendance-content-grid > .leave-management-panel {
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+    overflow: hidden;
+}
+
+.attendance-content-grid > .leave-management-panel .leave-request-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.attendance-content-grid > .leave-management-panel .leave-panel-footnote {
+    flex-shrink: 0;
+}
+
+@media (max-width: 1050px) {
+    .attendance-content-grid > .attendance-calendar-card,
+    .attendance-content-grid > .leave-management-panel {
+        height: auto;
+        min-height: 0;
+        max-height: none;
+    }
+
+    .attendance-content-grid > .attendance-calendar-card {
+        overflow: visible;
+    }
+
+    .attendance-content-grid > .leave-management-panel {
+        overflow: visible;
+    }
+
+    .attendance-content-grid > .leave-management-panel .leave-request-list {
+        flex: initial;
+        min-height: auto;
+        max-height: 610px;
+    }
+}
+
+@media (max-width: 760px) {
+    .attendance-content-grid > .attendance-calendar-card,
+    .attendance-content-grid > .leave-management-panel {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+    }
+}

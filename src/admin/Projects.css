@@ -1,0 +1,1240 @@
+
+/* =====================================================
+   PROJECTS PAGE
+   Theme: Yellow + White + Black
+===================================================== */
+
+/* Prevent the page width from shifting when the form opens */
+html {
+    scrollbar-gutter: stable;
+}
+
+.projects-page {
+    width: 100%;
+    min-height: 100%;
+    padding: 18px 22px 24px;
+    box-sizing: border-box;
+    background: #ffffff;
+    position: relative;
+}
+
+/* =====================================================
+   PAGE HEADER - KEEP POSITION CONSISTENT
+===================================================== */
+
+.projects-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    position: relative;
+    box-sizing: border-box;
+}
+
+/* =====================================================
+   PROJECT SUMMARY
+===================================================== */
+
+.projects-summary {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 21px;
+    padding: 0 0 12px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.project-summary-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.project-summary-item svg {
+    width: 20px;
+    height: 20px;
+}
+
+.project-summary-item strong {
+    color: #171717;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.project-summary-item span {
+    color: #777777;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.summary-total-icon {
+    color: #a17b08;
+}
+
+.summary-ongoing-icon {
+    color: #b17a00;
+}
+
+.summary-completed-icon {
+    color: #21834b;
+}
+
+.project-summary-divider {
+    width: 1px;
+    height: 20px;
+    background: #e5e5e5;
+}
+
+/* =====================================================
+   TOP TOOLBAR
+===================================================== */
+
+.projects-toolbar {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(200px, 1fr) 170px auto;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+/* =====================================================
+   SEARCH
+===================================================== */
+
+.projects-search {
+    height: 43px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 13px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid #dfe2eb;
+    border-radius: 9px;
+    color: #333333;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.projects-search > svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.projects-search:focus-within {
+    border-color: #e5b91f;
+    box-shadow: 0 0 0 3px rgba(244, 196, 48, 0.13);
+}
+
+.projects-search input {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #222222;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.projects-search input::placeholder {
+    color: #777777;
+}
+
+/* =====================================================
+   STATUS FILTER
+===================================================== */
+
+.projects-status-filter {
+    width: 100%;
+    height: 43px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    border: 1px solid #dfe2eb;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #171717;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+}
+
+.projects-status-filter:focus {
+    border-color: #e5b91f;
+    box-shadow: 0 0 0 3px rgba(244, 196, 48, 0.13);
+}
+
+/* =====================================================
+   CREATE PROJECT BUTTON
+===================================================== */
+
+.add-project-btn {
+    height: 43px;
+    min-width: 165px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 16px;
+    box-sizing: border-box;
+    border: 1px solid #f4c430;
+    border-radius: 9px;
+    background: #ffcc29;
+    color: #111111;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.add-project-btn svg {
+    width: 19px;
+    height: 19px;
+}
+
+.add-project-btn:hover {
+    background: #edb900;
+}
+
+.add-project-btn:active {
+    transform: scale(0.98);
+}
+
+/* =====================================================
+   PROJECT GRID - THREE PROJECTS PER ROW
+===================================================== */
+
+.projects-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 16px;
+    row-gap: 16px;
+    align-items: stretch;
+}
+
+/* =====================================================
+   PROJECT CARD
+===================================================== */
+
+.project-card {
+    min-width: 0;
+    min-height: 195px;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid #e7eaf1;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(30, 45, 75, 0.035);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-2px);
+    border-color: #e8ce71;
+    box-shadow: 0 5px 16px rgba(30, 45, 75, 0.07);
+}
+
+/* =====================================================
+   PROJECT CARD HEADER
+===================================================== */
+
+.project-card-top {
+    min-width: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.project-card-title {
+    min-width: 0;
+    flex: 1;
+}
+
+.project-card-title h3 {
+    margin: 0;
+    color: #101522;
+    font-size: 16px;
+    font-weight: 750;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.project-card-title p {
+    max-width: 100%;
+    margin: 6px 0 0;
+    color: #28334a;
+    font-size: 12px;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* =====================================================
+   PROJECT STATUS BADGES
+===================================================== */
+
+.project-status {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 9px;
+    border-radius: 25px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    display: inline-block;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.project-status.active {
+    background: #d9f6e5;
+    color: #16803d;
+}
+
+.project-status.on_hold {
+    background: #e1efff;
+    color: #1765d1;
+}
+
+.project-status.completed {
+    background: #e7eaff;
+    color: #3447b8;
+}
+
+/* =====================================================
+   CARD DIVIDER
+===================================================== */
+
+.project-card-divider {
+    width: 100%;
+    height: 1px;
+    flex-shrink: 0;
+    margin: 12px 0;
+    background: #edf0f5;
+}
+
+/* =====================================================
+   PROJECT META INFORMATION
+===================================================== */
+
+.project-card-meta {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+}
+
+.project-meta-item {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.project-meta-item svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    color: #45536d;
+}
+
+.project-meta-item span {
+    color: #29354d;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.project-meta-item strong {
+    font-weight: 700;
+}
+
+.project-meta-separator {
+    width: 1px;
+    height: 16px;
+    flex-shrink: 0;
+    background: #e1e5ed;
+}
+
+/* =====================================================
+   PROJECT CARD BOTTOM
+===================================================== */
+
+.project-card-bottom {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+/* =====================================================
+   PROGRESS BAR
+===================================================== */
+
+.project-progress-section {
+    min-width: 45px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.project-progress-track {
+    width: 100%;
+    height: 8px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #e9ebf1;
+}
+
+.project-progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+.project-progress-fill.active {
+    background: #ffb800;
+}
+
+.project-progress-fill.on_hold {
+    background: #3692f5;
+}
+
+.project-progress-fill.completed {
+    background: #32ad68;
+}
+
+.project-progress-percentage {
+    flex-shrink: 0;
+    color: #111827;
+    font-size: 12px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+/* =====================================================
+   EMPLOYEE AVATARS
+===================================================== */
+
+.project-card-team {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding-left: 2px;
+}
+
+.project-avatar {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-left: -4px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    background: #dce5ff;
+    color: #1238a3;
+    font-size: 10px;
+    font-weight: 750;
+    box-sizing: border-box;
+}
+
+.project-avatar:first-child {
+    margin-left: 0;
+}
+
+.project-avatar.avatar-1 {
+    background: #d9eaff;
+    color: #1252bd;
+}
+
+.project-avatar.avatar-more {
+    background: #ffffff;
+    color: #30384b;
+    border: 1px solid #dce1ec;
+    margin-left: 3px;
+    font-size: 10px;
+}
+
+.project-no-assignees {
+    color: #999999;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+/* =====================================================
+   PROJECT ACTION BUTTONS
+===================================================== */
+
+.project-card-actions {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 4px;
+    margin-left: 2px;
+    padding-left: 8px;
+    border-left: 1px solid #e2e6ee;
+}
+
+.project-action-btn {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    box-sizing: border-box;
+    border: 1px solid #dce1eb;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #101828;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.project-action-btn svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 2;
+}
+
+.project-action-btn:hover {
+    background: #fff8df;
+    border-color: #e7c54c;
+}
+
+.project-action-btn:active {
+    transform: scale(0.94);
+}
+
+.project-action-btn.delete-action {
+    color: #ed2525;
+}
+
+.project-action-btn.delete-action:hover {
+    background: #fff0f0;
+    border-color: #f1bcbc;
+}
+
+/* =====================================================
+   LOADING / EMPTY MESSAGE
+===================================================== */
+
+.projects-message {
+    padding: 28px 14px;
+    color: #666666;
+    font-size: 15px;
+    text-align: center;
+}
+
+.projects-empty {
+    min-height: 210px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+}
+
+.projects-empty-icon {
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    border-radius: 50%;
+    background: #fff7dc;
+    color: #a17b08;
+}
+
+.projects-empty-icon svg {
+    width: 32px;
+    height: 32px;
+}
+
+.projects-empty h3 {
+    margin: 0;
+    color: #222222;
+    font-size: 17px;
+}
+
+.projects-empty p {
+    margin: 6px 0 0;
+    color: #888888;
+    font-size: 13px;
+}
+
+.projects-error {
+    margin: 12px 0;
+    padding: 12px 14px;
+    box-sizing: border-box;
+    border-left: 3px solid #dc2626;
+    border-radius: 5px;
+    background: #fff1f1;
+    color: #b91c1c;
+    font-size: 14px;
+}
+
+/* =====================================================
+   FORM OVERLAY
+   Opens above the page without changing its layout
+===================================================== */
+
+.project-form-container {
+    position: fixed !important;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-end;
+    background: rgba(0, 0, 0, 0.48);
+    z-index: 9999;
+}
+
+/* =====================================================
+   PROJECT FORM SIDE PANEL
+===================================================== */
+
+.project-form {
+    position: relative;
+    width: 580px;
+    max-width: 95vw;
+    height: 100%;
+    overflow-y: auto;
+    padding: 26px 28px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border-left: 4px solid #f4c430;
+    box-shadow: -8px 0 30px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+}
+
+.project-form h3 {
+    margin: 0 0 21px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #f4c430;
+    color: #111111;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+/* =====================================================
+   FORM GROUPS
+===================================================== */
+
+.project-form .form-group {
+    margin-bottom: 17px;
+}
+
+.project-form .form-group label {
+    display: block;
+    margin-bottom: 7px;
+    color: #111111;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.project-form .form-group label span {
+    color: #dc2626;
+}
+
+/* =====================================================
+   FORM INPUTS
+===================================================== */
+
+.project-form input,
+.project-form textarea,
+.project-form select {
+    width: 100%;
+    padding: 11px 13px;
+    box-sizing: border-box;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #111111;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project-form input:focus,
+.project-form textarea:focus,
+.project-form select:focus {
+    border-color: #f4c430;
+    box-shadow: 0 0 0 2px rgba(244, 196, 48, 0.15);
+}
+
+.project-form textarea {
+    min-height: 100px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.employee-select {
+    cursor: pointer;
+}
+
+/* =====================================================
+   SELECTED EMPLOYEES
+===================================================== */
+
+.selected-employees {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 10px;
+}
+
+.selected-employee {
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    box-sizing: border-box;
+    background: #fffaf0;
+    border: 1px solid #f4c430;
+    border-radius: 5px;
+    color: #111111;
+    font-size: 13px;
+}
+
+.selected-employee span {
+    overflow-wrap: anywhere;
+}
+
+.remove-employee-btn {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: #111111;
+    color: #ffffff;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.remove-employee-btn:hover {
+    background: #dc2626;
+}
+
+/* =====================================================
+   FORM ACTIONS
+===================================================== */
+
+.project-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 11px;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid #dddddd;
+}
+
+.cancel-project-btn,
+.save-project-btn {
+    min-width: 115px;
+    height: 41px;
+    padding: 0 16px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.cancel-project-btn {
+    border: 1px solid #111111;
+    background: #ffffff;
+    color: #111111;
+}
+
+.cancel-project-btn:hover {
+    background: #111111;
+    color: #ffffff;
+}
+
+.save-project-btn {
+    min-width: 135px;
+    border: 1px solid #f4c430;
+    background: #f4c430;
+    color: #111111;
+    font-weight: 700;
+}
+
+.save-project-btn:hover {
+    background: #d9a900;
+    border-color: #d9a900;
+}
+
+.cancel-project-btn:active,
+.save-project-btn:active {
+    transform: scale(0.98);
+}
+
+/* =====================================================
+   FORM SCROLLBAR
+===================================================== */
+
+.project-form::-webkit-scrollbar {
+    width: 6px;
+}
+
+.project-form::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.project-form::-webkit-scrollbar-thumb {
+    background: #cccccc;
+    border-radius: 10px;
+}
+
+.project-form::-webkit-scrollbar-thumb:hover {
+    background: #999999;
+}
+
+/* =====================================================
+   LAPTOP / SMALL DESKTOP
+===================================================== */
+
+@media (max-width: 1200px) {
+    .projects-page {
+        padding: 16px;
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .project-card {
+        padding: 15px;
+    }
+
+    .project-card-title h3 {
+        font-size: 16px;
+    }
+
+    .project-card-bottom {
+        gap: 7px;
+    }
+
+    .project-action-btn {
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+    }
+}
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 900px) {
+    .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .projects-toolbar {
+        grid-template-columns: minmax(150px, 1fr) 145px auto;
+    }
+
+    .project-card-bottom {
+        flex-wrap: wrap;
+    }
+
+    .project-progress-section {
+        min-width: 100px;
+    }
+
+    .project-form {
+        width: 540px;
+    }
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 768px) {
+    .projects-page {
+        padding: 14px 13px 18px;
+    }
+
+    .projects-summary {
+        gap: 12px;
+        margin-bottom: 13px;
+    }
+
+    .project-summary-item {
+        gap: 5px;
+    }
+
+    .project-summary-item strong {
+        font-size: 16px;
+    }
+
+    .project-summary-item span {
+        font-size: 12px;
+    }
+
+    .projects-toolbar {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+        margin-bottom: 14px;
+    }
+
+    .projects-search {
+        grid-column: 1 / -1;
+    }
+
+    .projects-status-filter {
+        grid-column: 1;
+    }
+
+    .add-project-btn {
+        grid-column: 2;
+        width: 100%;
+        min-width: 0;
+        padding: 0 8px;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+        row-gap: 11px;
+    }
+
+    .project-card {
+        padding: 16px;
+    }
+
+    .project-card-bottom {
+        flex-wrap: nowrap;
+    }
+
+    .project-form {
+        width: 100%;
+        max-width: 100%;
+        border-left: none;
+        border-top: 4px solid #f4c430;
+    }
+}
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 480px) {
+    .projects-page {
+        padding: 12px 10px 16px;
+    }
+
+    .projects-summary {
+        justify-content: space-between;
+        gap: 5px;
+        padding-bottom: 9px;
+    }
+
+    .project-summary-item {
+        gap: 4px;
+    }
+
+    .project-summary-item svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    .project-summary-item strong {
+        font-size: 14px;
+    }
+
+    .project-summary-item span {
+        font-size: 10px;
+    }
+
+    .project-summary-divider {
+        height: 15px;
+    }
+
+    .projects-toolbar {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .projects-search,
+    .projects-status-filter,
+    .add-project-btn {
+        grid-column: 1;
+        width: 100%;
+    }
+
+    .project-card {
+        min-height: 0;
+        padding: 14px;
+        border-radius: 13px;
+    }
+
+    .project-card-top {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 7px;
+    }
+
+    .project-card-title h3 {
+        font-size: 16px;
+    }
+
+    .project-card-title p {
+        font-size: 12px;
+    }
+
+    .project-status {
+        padding: 6px 8px;
+        font-size: 10px;
+    }
+
+    .project-card-meta {
+        gap: 8px;
+    }
+
+    .project-meta-item {
+        gap: 5px;
+    }
+
+    .project-meta-item span {
+        font-size: 10px;
+    }
+
+    .project-meta-item svg {
+        width: 13px;
+        height: 13px;
+    }
+
+    .project-meta-separator {
+        height: 14px;
+    }
+
+    .project-card-bottom {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .project-progress-section {
+        flex: 1 1 45%;
+        min-width: 100px;
+    }
+
+    .project-progress-percentage {
+        font-size: 12px;
+    }
+
+    .project-avatar {
+        width: 28px;
+        height: 28px;
+        font-size: 10px;
+    }
+
+    .project-card-team {
+        margin-left: auto;
+    }
+
+    .project-card-actions {
+        width: 100%;
+        justify-content: flex-end;
+        margin-left: 0;
+        padding: 10px 0 0;
+        border-left: none;
+        border-top: 1px solid #e2e6ee;
+    }
+
+    .project-action-btn {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+    }
+
+    .project-form {
+        padding: 20px 16px;
+    }
+
+    .project-form h3 {
+        font-size: 21px;
+    }
+
+    .project-form-actions {
+        flex-direction: column;
+    }
+
+    .cancel-project-btn,
+    .save-project-btn {
+        width: 100%;
+    }
+}
+
+/* =====================================================
+   COMPACT PROJECT FORM - FIT SCREEN BETTER
+===================================================== */
+
+.project-form {
+    width: 520px;
+    max-width: 92vw;
+    padding: 18px 22px;
+    overflow-y: auto;
+}
+
+.project-form h3 {
+    font-size: 21px;
+    margin-bottom: 14px;
+    padding-bottom: 9px;
+}
+
+/* Reduce spacing between fields */
+.project-form .form-group {
+    margin-bottom: 11px;
+}
+
+.project-form .form-group label {
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+/* Reduce input and dropdown size */
+.project-form input,
+.project-form select {
+    height: 37px;
+    padding: 7px 10px;
+    font-size: 13px;
+}
+
+.project-form textarea {
+    min-height: 65px;
+    height: 65px;
+    padding: 8px 10px;
+    font-size: 13px;
+}
+
+/* Compact selected employee chips */
+.selected-employees {
+    gap: 5px;
+    margin-top: 7px;
+}
+
+.selected-employee {
+    padding: 5px 8px;
+    font-size: 12px;
+    gap: 6px;
+}
+
+.remove-employee-btn {
+    width: 19px;
+    height: 19px;
+    min-width: 19px;
+    font-size: 14px;
+}
+
+/* Compact form buttons */
+.project-form-actions {
+    gap: 9px;
+    padding-top: 11px;
+}
+
+.cancel-project-btn,
+.save-project-btn {
+    height: 36px;
+    min-width: 105px;
+    font-size: 13px;
+}
+
+/* Keep form compact on smaller screens */
+@media (max-width: 768px) {
+    .project-form {
+        width: 100%;
+        max-width: 100%;
+        padding: 16px;
+    }
+
+    .project-form h3 {
+        font-size: 19px;
+        margin-bottom: 12px;
+    }
+
+    .project-form .form-group {
+        margin-bottom: 9px;
+    }
+
+    .project-form input,
+    .project-form select {
+        height: 35px;
+    }
+
+    .project-form textarea {
+        min-height: 58px;
+        height: 58px;
+    }
+}
+
+/* Prevent background scrolling when Add/Edit Project form is open */
+html:has(.project-form-container),
+body:has(.project-form-container) {
+    overflow: hidden !important;
+    overscroll-behavior: none;
+}
+
+/* Allow scrolling only inside the project form */
+.project-form-container {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+.project-form {
+    height: 100%;
+    max-height: 100vh;
+    max-height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}

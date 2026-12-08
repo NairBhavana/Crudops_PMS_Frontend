@@ -1,0 +1,256 @@
+/* =================================
+   ACTIVATE EMPLOYEE PAGE
+================================= */
+
+.login-page {
+  min-height: 100vh;
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f5f7fb;
+
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* =================================
+   ACTIVATION CARD
+================================= */
+
+.login-card {
+  width: 100%;
+  max-width: 430px;
+
+  background: #ffffff;
+
+  padding: 40px;
+
+  border-radius: 14px;
+
+  box-sizing: border-box;
+
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+}
+
+/* =================================
+   HEADING
+================================= */
+
+.login-card h1 {
+  margin: 0 0 8px;
+
+  text-align: center;
+
+  font-size: 27px;
+  font-weight: 700;
+
+  color: #222222;
+}
+
+.login-card > p {
+  margin: 0 0 28px;
+
+  text-align: center;
+
+  font-size: 14px;
+
+  color: #777777;
+
+  line-height: 1.5;
+}
+
+/* =================================
+   FORM
+================================= */
+
+.login-card form {
+  width: 100%;
+}
+
+.login-card .form-group {
+  margin-bottom: 19px;
+}
+
+.login-card .form-group label {
+  display: block;
+
+  margin-bottom: 8px;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  color: #333333;
+}
+
+.login-card .form-group input {
+  width: 100%;
+  height: 46px;
+
+  padding: 0 14px;
+
+  box-sizing: border-box;
+
+  border: 1px solid #d9dce3;
+
+  border-radius: 8px;
+
+  background: #ffffff;
+
+  color: #222222;
+
+  font-size: 14px;
+
+  outline: none;
+
+  transition: all 0.2s ease;
+}
+
+.login-card .form-group input::placeholder {
+  color: #a5a8b0;
+}
+
+.login-card .form-group input:focus {
+  border-color: #f4c430;
+
+  box-shadow: 0 0 0 3px rgba(244, 196, 48, 0.15);
+}
+
+/* =================================
+   ACTIVATE BUTTON
+================================= */
+
+.login-card form button[type="submit"] {
+  width: 100%;
+  height: 46px;
+
+  margin-top: 5px;
+
+  border: none;
+
+  border-radius: 8px;
+
+  background: #f4c430;
+
+  color: #ffffff;
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.login-card form button[type="submit"]:hover {
+  background: #d9a900;
+}
+
+.login-card form button[type="submit"]:active {
+  transform: scale(0.98);
+}
+
+.login-card form button[type="submit"]:disabled {
+  background: #e5d28a;
+
+  cursor: not-allowed;
+}
+
+/* =================================
+   SUCCESS MESSAGE
+================================= */
+
+.login-card div[style*="green"] {
+  padding: 11px 13px;
+
+  border-radius: 7px;
+
+  background: #f0fff4;
+
+  border: 1px solid #b7ebc6;
+
+  color: #218838 !important;
+
+  font-size: 13px;
+
+  line-height: 1.4;
+
+  text-align: center;
+}
+
+/* =================================
+   ERROR MESSAGE
+================================= */
+
+.login-card div[style*="red"] {
+  padding: 11px 13px;
+
+  border-radius: 7px;
+
+  background: #fff1f1;
+
+  border: 1px solid #ffd0d0;
+
+  color: #d93025 !important;
+
+  font-size: 13px;
+
+  line-height: 1.4;
+
+  text-align: center;
+}
+
+/* =================================
+   GO TO LOGIN BUTTON
+================================= */
+
+.login-card > button {
+  width: 100%;
+
+  height: 42px;
+
+  border: 1px solid #6c4df6;
+
+  border-radius: 8px;
+
+  background: #ffffff;
+
+  color: #6c4df6;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.login-card > button:hover {
+  background: #6c4df6;
+
+  color: #ffffff;
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 500px) {
+
+  .login-page {
+    padding: 15px;
+  }
+
+  .login-card {
+    padding: 30px 22px;
+  }
+
+  .login-card h1 {
+    font-size: 24px;
+  }
+}

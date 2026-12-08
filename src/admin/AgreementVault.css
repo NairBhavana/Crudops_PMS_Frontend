@@ -1,0 +1,963 @@
+
+/* =====================================================
+   AGREEMENT VAULT
+   OFFICE PMS ADMIN DASHBOARD THEME
+
+   Dark mode:
+   Deep navy / indigo / amber / teal
+
+   Light mode:
+   Lavender / indigo / golden yellow
+
+   Uses the global AdminDashboard theme.
+===================================================== */
+
+/* =====================================================
+   DARK THEME — DEFAULT
+===================================================== */
+
+.av-page {
+    --av-text: #f4f6ff;
+    --av-heading: #f5f6ff;
+    --av-secondary: #b8c1e0;
+    --av-muted: #8290b8;
+
+    --av-accent: #ffae1a;
+    --av-accent-hover: #ff9615;
+    --av-accent-text: #211b0d;
+
+    --av-indigo: #8992ff;
+    --av-teal: #20d6a0;
+    --av-red: #ff777e;
+
+    --av-border: rgba(164, 177, 225, 0.15);
+    --av-border-hover: rgba(137, 146, 255, 0.45);
+
+    --av-surface: linear-gradient(
+        145deg,
+        rgba(34, 43, 78, 0.92),
+        rgba(21, 29, 61, 0.94)
+    );
+
+    --av-surface-hover: rgba(69, 81, 132, 0.32);
+
+    --av-input: rgba(38, 48, 85, 0.78);
+    --av-input-focus: rgba(47, 58, 100, 0.95);
+
+    --av-icon-bg: rgba(109, 124, 255, 0.17);
+    --av-icon-color: #a5adff;
+
+    --av-amber-bg: rgba(255, 174, 26, 0.12);
+    --av-indigo-bg: rgba(109, 124, 255, 0.14);
+    --av-teal-bg: rgba(32, 214, 160, 0.12);
+    --av-red-bg: rgba(255, 119, 126, 0.12);
+
+    --av-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+
+    min-height: 100vh;
+    padding: 26px 34px 35px;
+
+    background: transparent;
+    color: var(--av-text);
+    font-family: inherit;
+
+    transition: color 0.25s ease;
+}
+
+.av-page * {
+    box-sizing: border-box;
+}
+
+/* =====================================================
+   LIGHT THEME — GLOBAL DASHBOARD TOGGLE
+===================================================== */
+
+.dashboard-page[data-theme="light"] .av-page,
+[data-theme="light"] .av-page,
+.admin-dashboard-content[data-theme="light"] .av-page {
+    --av-text: #34334e;
+    --av-heading: #292943;
+    --av-secondary: #626283;
+    --av-muted: #8585a4;
+
+    --av-accent: #f5c400;
+    --av-accent-hover: #e5b800;
+    --av-accent-text: #30270e;
+
+    --av-indigo: #6259cf;
+    --av-teal: #159b75;
+    --av-red: #d95353;
+
+    --av-border: rgba(103, 100, 155, 0.17);
+    --av-border-hover: rgba(98, 89, 207, 0.42);
+
+    --av-surface: linear-gradient(
+        145deg,
+        rgba(232, 230, 247, 0.82),
+        rgba(220, 218, 241, 0.88)
+    );
+
+    --av-surface-hover: rgba(205, 202, 233, 0.55);
+
+    --av-input: rgba(224, 222, 242, 0.65);
+    --av-input-focus: rgba(215, 212, 237, 0.85);
+
+    --av-icon-bg: rgba(98, 89, 207, 0.12);
+    --av-icon-color: #6259cf;
+
+    --av-amber-bg: rgba(245, 196, 0, 0.13);
+    --av-indigo-bg: rgba(98, 89, 207, 0.10);
+    --av-teal-bg: rgba(21, 155, 117, 0.10);
+    --av-red-bg: rgba(217, 83, 83, 0.09);
+
+    --av-shadow: 0 8px 25px rgba(54, 61, 105, 0.05);
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.av-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 25px;
+}
+
+.av-back-btn {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--av-border);
+    border-radius: 10px;
+
+    background: var(--av-surface);
+    color: var(--av-secondary);
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.av-back-btn:hover {
+    border-color: var(--av-border-hover);
+    background: var(--av-surface-hover);
+    color: var(--av-indigo);
+}
+
+.av-title-area {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.av-eyebrow {
+    color: var(--av-accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.av-title-area h1 {
+    margin: 0;
+    color: var(--av-heading);
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.av-title-area p {
+    margin: 2px 0 0;
+    color: var(--av-muted);
+    font-size: 12px;
+}
+
+.av-count {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    margin-left: auto;
+    padding: 8px 12px;
+
+    border: 1px solid var(--av-border);
+    border-radius: 9px;
+
+    background: var(--av-amber-bg);
+    color: var(--av-accent);
+
+    font-size: 11px;
+}
+
+.av-count strong {
+    font-size: 14px;
+}
+
+/* =====================================================
+   ALERTS
+===================================================== */
+
+.av-alert {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    margin-bottom: 14px;
+    padding: 11px 13px;
+
+    border: 1px solid var(--av-border);
+    border-radius: 9px;
+
+    font-size: 12px;
+}
+
+.av-alert span {
+    flex: 1;
+}
+
+.av-alert button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 3px;
+    border: none;
+
+    background: transparent;
+    color: inherit;
+
+    cursor: pointer;
+}
+
+.av-alert-success {
+    border-color: rgba(32, 214, 160, 0.25);
+    background: var(--av-teal-bg);
+    color: var(--av-teal);
+}
+
+.av-alert-error {
+    border-color: rgba(255, 119, 126, 0.25);
+    background: var(--av-red-bg);
+    color: var(--av-red);
+}
+
+/* =====================================================
+   UPLOAD SECTION
+   No separate white container
+===================================================== */
+
+.av-upload-section {
+    margin-bottom: 27px;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+}
+
+.av-upload-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.av-upload-icon {
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--av-border);
+    border-radius: 10px;
+
+    background: var(--av-icon-bg);
+    color: var(--av-icon-color);
+}
+
+.av-upload-heading h2 {
+    margin: 0;
+    color: var(--av-heading);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.av-upload-heading p {
+    margin: 3px 0 0;
+    color: var(--av-muted);
+    font-size: 11px;
+}
+
+.av-upload-form {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) minmax(180px, 1fr) auto;
+    align-items: end;
+    gap: 12px;
+}
+
+.av-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.av-form-group label {
+    color: var(--av-secondary);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.av-form-group input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 40px;
+
+    padding: 8px 11px;
+
+    border: 1px solid var(--av-border);
+    border-radius: 9px;
+
+    outline: none;
+    background: var(--av-input);
+    color: var(--av-text);
+
+    font: inherit;
+    font-size: 12px;
+
+    transition: 0.2s ease;
+}
+
+.av-form-group input:focus {
+    border-color: var(--av-indigo);
+    background: var(--av-input-focus);
+    box-shadow: 0 0 0 3px rgba(109, 124, 255, 0.12);
+}
+
+.av-form-group input::placeholder {
+    color: var(--av-muted);
+    opacity: 0.8;
+}
+
+.av-file-picker {
+    box-sizing: border-box;
+    width: 100%;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    overflow: hidden;
+    padding: 0 11px;
+
+    border: 1px solid var(--av-border);
+    border-radius: 9px;
+
+    background: var(--av-input);
+    color: var(--av-secondary);
+
+    text-align: left;
+    font: inherit;
+    font-size: 12px;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.av-file-picker:hover,
+.av-file-picker.av-file-selected {
+    border-color: var(--av-border-hover);
+    background: var(--av-input-focus);
+    color: var(--av-text);
+}
+
+.av-file-picker span {
+    overflow: hidden;
+    flex: 1;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.av-file-picker small {
+    flex-shrink: 0;
+    color: var(--av-muted);
+    font-size: 10px;
+}
+
+.av-file-picker:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.av-upload-btn {
+    height: 40px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    padding: 0 17px;
+
+    border: none;
+    border-radius: 22px;
+
+    background: var(--av-accent);
+    color: var(--av-accent-text);
+
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.av-upload-btn:hover {
+    background: var(--av-accent-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(255, 174, 26, 0.18);
+}
+
+.av-upload-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.av-upload-hint {
+    margin: 9px 0 0;
+    color: var(--av-muted);
+    font-size: 10px;
+}
+
+/* =====================================================
+   DOCUMENTS HEADING
+===================================================== */
+
+.av-documents-section {
+    width: 100%;
+}
+
+.av-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 12px;
+}
+
+.av-section-heading h2 {
+    margin: 0;
+    color: var(--av-heading);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.av-section-heading p {
+    margin: 4px 0 0;
+    color: var(--av-muted);
+    font-size: 11px;
+}
+
+/* =====================================================
+   SEARCH
+===================================================== */
+
+.av-search {
+    width: 225px;
+    height: 38px;
+
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 0 11px;
+
+    border: 1px solid var(--av-border);
+    border-radius: 10px;
+
+    background: var(--av-input);
+    color: var(--av-muted);
+
+    transition: 0.2s ease;
+}
+
+.av-search:focus-within {
+    border-color: var(--av-indigo);
+    background: var(--av-input-focus);
+    box-shadow: 0 0 0 3px rgba(109, 124, 255, 0.10);
+}
+
+.av-search input {
+    width: 100%;
+    min-width: 0;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+    color: var(--av-text);
+
+    font: inherit;
+    font-size: 11px;
+}
+
+.av-search input::placeholder {
+    color: var(--av-muted);
+}
+
+.av-search button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 2px;
+    border: none;
+
+    background: transparent;
+    color: var(--av-muted);
+
+    cursor: pointer;
+}
+
+/* =====================================================
+   DOCUMENT LIST
+   Transparent outer container
+===================================================== */
+
+.av-document-panel {
+    overflow: hidden;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+}
+
+.av-document-list {
+    display: flex;
+    flex-direction: column;
+    background: transparent;
+}
+
+/* =====================================================
+   DOCUMENT ROWS
+===================================================== */
+
+.av-document-row {
+    min-height: 68px;
+    box-sizing: border-box;
+
+    display: grid;
+    grid-template-columns: 36px minmax(130px, 1fr) 145px auto;
+    align-items: center;
+    gap: 13px;
+
+    padding: 11px 15px;
+
+    border-bottom: 1px solid var(--av-border);
+    background: transparent;
+
+    transition: background 0.2s ease;
+}
+
+.av-document-row:last-child {
+    border-bottom: none;
+}
+
+.av-document-row:hover {
+    background: var(--av-surface-hover);
+}
+
+/* =====================================================
+   FILE ICON
+===================================================== */
+
+.av-file-icon {
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--av-border);
+    border-radius: 10px;
+
+    background: var(--av-icon-bg);
+    color: var(--av-icon-color);
+}
+
+/* =====================================================
+   FILE DETAILS
+===================================================== */
+
+.av-file-details {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.av-file-details h3 {
+    overflow: hidden;
+
+    margin: 0;
+
+    color: var(--av-text);
+    font-size: 12px;
+    font-weight: 650;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.av-original-filename {
+    overflow: hidden;
+    color: var(--av-muted);
+    font-size: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* =====================================================
+   FILE METADATA
+===================================================== */
+
+.av-file-meta {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    color: var(--av-muted);
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.av-meta-dot {
+    color: var(--av-muted);
+}
+
+/* =====================================================
+   FILE ACTIONS
+===================================================== */
+
+.av-file-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+}
+
+.av-file-actions a,
+.av-file-actions button {
+    min-height: 30px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    padding: 0 9px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    background: transparent;
+    color: var(--av-secondary);
+
+    font-family: inherit;
+    font-size: 10px;
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.av-file-actions a:hover,
+.av-file-actions button:hover {
+    border-color: var(--av-border-hover);
+    background: var(--av-indigo-bg);
+    color: var(--av-indigo);
+}
+
+.av-file-actions .av-delete-btn {
+    width: 30px;
+    padding: 0;
+}
+
+.av-file-actions .av-delete-btn:hover {
+    border-color: rgba(255, 119, 126, 0.28);
+    background: var(--av-red-bg);
+    color: var(--av-red);
+}
+
+.av-file-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* =====================================================
+   EMPTY STATE
+===================================================== */
+
+.av-empty {
+    min-height: 175px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px 15px;
+
+    background: transparent;
+    color: var(--av-indigo);
+    text-align: center;
+}
+
+.av-empty h3 {
+    margin: 10px 0 4px;
+    color: var(--av-heading);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.av-empty p {
+    max-width: 340px;
+    margin: 0;
+
+    color: var(--av-muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* =====================================================
+   LOADING
+===================================================== */
+
+.av-loading {
+    min-height: 120px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    background: transparent;
+    color: var(--av-secondary);
+    font-size: 12px;
+}
+
+.av-spinner {
+    animation: av-spin 0.8s linear infinite;
+}
+
+@keyframes av-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =====================================================
+   FOOTER NOTE
+===================================================== */
+
+.av-storage-note {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+
+    margin-top: 12px;
+
+    color: var(--av-muted);
+    font-size: 10px;
+}
+
+/* =====================================================
+   RESPONSIVE — TABLET
+===================================================== */
+
+@media (max-width: 900px) {
+    .av-page {
+        padding: 22px;
+    }
+
+    .av-upload-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .av-upload-btn {
+        grid-column: 2;
+        justify-self: end;
+    }
+
+    .av-document-row {
+        grid-template-columns: 36px minmax(120px, 1fr) auto;
+    }
+
+    .av-file-meta {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .av-file-actions {
+        grid-column: 3;
+        grid-row: 1 / span 2;
+    }
+}
+
+/* =====================================================
+   RESPONSIVE — MOBILE
+===================================================== */
+
+@media (max-width: 620px) {
+    .av-page {
+        padding: 17px 13px 25px;
+    }
+
+    .av-header {
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .av-title-area h1 {
+        font-size: 19px;
+    }
+
+    .av-title-area p {
+        font-size: 11px;
+    }
+
+    .av-count {
+        gap: 5px;
+        padding: 6px 8px;
+        font-size: 9px;
+    }
+
+    .av-upload-section {
+        margin-bottom: 22px;
+    }
+
+    .av-upload-form {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .av-upload-btn {
+        grid-column: auto;
+        justify-self: stretch;
+        width: 100%;
+    }
+
+    .av-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .av-search {
+        width: 100%;
+    }
+
+    .av-document-row {
+        grid-template-columns: 33px minmax(0, 1fr) auto;
+        gap: 9px;
+        padding: 11px;
+    }
+
+    .av-file-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .av-file-meta {
+        grid-column: 2;
+        grid-row: 2;
+        flex-wrap: wrap;
+    }
+
+    .av-file-actions {
+        grid-column: 3;
+        grid-row: 1 / span 2;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .av-file-actions a,
+    .av-file-actions button {
+        min-height: 27px;
+        padding: 0 6px;
+        font-size: 9px;
+    }
+
+    .av-file-actions .av-delete-btn {
+        width: 100%;
+    }
+
+    .av-storage-note {
+        align-items: flex-start;
+        justify-content: flex-start;
+        line-height: 1.5;
+    }
+}
+
+/* =====================================================
+   RESPONSIVE — SMALL MOBILE
+===================================================== */
+
+@media (max-width: 380px) {
+    .av-page {
+        padding: 14px 9px;
+    }
+
+    .av-title-area h1 {
+        font-size: 17px;
+    }
+
+    .av-count span {
+        display: none;
+    }
+
+    .av-document-row {
+        grid-template-columns: 30px minmax(0, 1fr) 32px;
+        gap: 7px;
+        padding: 9px;
+    }
+
+    .av-file-actions a span,
+    .av-file-actions button span {
+        display: none;
+    }
+
+    .av-file-actions a,
+    .av-file-actions button {
+        width: 29px;
+        padding: 0;
+    }
+
+    .av-file-actions .av-delete-btn {
+        width: 29px;
+    }
+}
+
+/* =====================================================
+   ACCESSIBILITY
+===================================================== */
+
+.av-page button:focus-visible,
+.av-page a:focus-visible,
+.av-page input:focus-visible {
+    outline: 2px solid var(--av-indigo);
+    outline-offset: 2px;
+}

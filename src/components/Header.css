@@ -1,0 +1,967 @@
+/* =====================================================
+   COMMON ADMIN HEADER
+===================================================== */
+
+.common-header {
+    width: 100%;
+    min-height: 60px;
+    padding: 0 28px;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e5e5;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    box-sizing: border-box;
+    position: sticky;
+    top: 0;
+    z-index: 90;
+}
+
+/* =====================================================
+   HEADER LEFT - OFFICE PMS
+===================================================== */
+
+.header-left {
+    display: flex;
+    align-items: center;
+}
+
+.header-left h1 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    color: #222222;
+}
+
+/* =====================================================
+   HEADER RIGHT
+===================================================== */
+
+.header-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px;
+    margin-left: auto;
+}
+
+/* =====================================================
+   USER DETAILS
+===================================================== */
+
+.header-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-user-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f4c542;
+    color: #222222;
+
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.header-user-details {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.header-user-details strong {
+    font-size: 12px;
+    font-weight: 700;
+    color: #222222;
+}
+
+.header-user-details span {
+    margin-top: 2px;
+    font-size: 10px;
+    color: #888888;
+}
+
+/* =====================================================
+   NOTIFICATION BUTTON
+===================================================== */
+
+.header-notification-button {
+    position: relative;
+
+    width: 40px;
+    height: 40px;
+
+    border: 1px solid #eeeeee;
+    border-radius: 9px;
+
+    background: #f8f8f8;
+    color: #444444;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    flex-shrink: 0;
+
+    transition: all 0.2s ease;
+}
+
+.header-notification-button:hover {
+    background: #fff8dc;
+    border-color: #f4c542;
+    color: #222222;
+}
+
+.header-notification-button:focus-visible {
+    outline: 2px solid #d4a900;
+    outline-offset: 2px;
+}
+
+/* =====================================================
+   NOTIFICATION BADGE
+===================================================== */
+
+.header-notification-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+
+    border-radius: 20px;
+    background: #ef4444;
+    color: #ffffff;
+
+    font-size: 9px;
+    font-weight: 700;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid #ffffff;
+}
+
+/* =====================================================
+   NOTIFICATION DROPDOWN
+===================================================== */
+
+.header-notification-dropdown {
+    width: 360px;
+    max-width: calc(100vw - 24px);
+
+    max-height: min(520px, calc(100vh - 100px));
+
+    display: flex;
+    flex-direction: column;
+
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 13px;
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.14),
+        0 3px 8px rgba(0, 0, 0, 0.05);
+
+    z-index: 99999;
+    color: #1f2937;
+    overflow: hidden;
+
+    animation: headerNotificationOpen 0.18s ease-out;
+}
+
+@keyframes headerNotificationOpen {
+    from {
+        opacity: 0;
+        transform: translateY(-7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================================
+   NOTIFICATION DROPDOWN HEADER
+===================================================== */
+
+.header-notification-heading {
+    padding: 17px 18px;
+
+    border-bottom: 1px solid #eeeeee;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-shrink: 0;
+}
+
+.header-notification-heading h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #222222;
+}
+
+.header-notification-heading span {
+    display: block;
+    margin-top: 4px;
+
+    font-size: 11px;
+    color: #888888;
+}
+
+/* CLOSE BUTTON */
+
+.header-notification-close {
+    width: 29px;
+    height: 29px;
+
+    border: none;
+    border-radius: 6px;
+
+    background: transparent;
+    color: #777777;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.header-notification-close:hover {
+    background: #f3f4f6;
+    color: #222222;
+}
+
+/* =====================================================
+   NOTIFICATION LIST
+===================================================== */
+
+.header-notification-list {
+    flex: 1;
+    min-height: 0;
+
+    max-height: 340px;
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+}
+
+.header-notification-list::-webkit-scrollbar {
+    width: 5px;
+}
+
+.header-notification-list::-webkit-scrollbar-track {
+    background: #f9f9f9;
+}
+
+.header-notification-list::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 10px;
+}
+
+/* =====================================================
+   INDIVIDUAL NOTIFICATION
+===================================================== */
+
+.header-notification-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+
+    padding: 14px 17px;
+
+    border-bottom: 1px solid #f1f1f1;
+
+    transition: background 0.2s ease;
+}
+
+.header-notification-item:hover {
+    background: #fafafa;
+}
+
+.header-notification-item.unread {
+    background: #fffdf3;
+}
+
+.header-notification-item.unread:hover {
+    background: #fff9e4;
+}
+
+/* NOTIFICATION INDICATOR */
+
+.header-notification-indicator {
+    width: 8px;
+    height: 8px;
+
+    margin-top: 5px;
+
+    border-radius: 50%;
+    background: transparent;
+
+    flex-shrink: 0;
+}
+
+.header-notification-item.unread
+.header-notification-indicator {
+    background: #eab308;
+}
+
+/* NOTIFICATION CONTENT */
+
+.header-notification-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.header-notification-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.header-notification-item strong {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #333333;
+}
+
+.header-notification-new {
+    font-size: 9px;
+    font-weight: 700;
+
+    color: #a87900;
+    background: #fff1b8;
+
+    padding: 3px 6px;
+    border-radius: 10px;
+
+    white-space: nowrap;
+}
+
+.header-notification-item p {
+    margin: 5px 0;
+
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: #666666;
+
+    overflow-wrap: anywhere;
+}
+
+.header-notification-item small {
+    display: block;
+    margin-top: 6px;
+
+    font-size: 10px;
+    color: #999999;
+}
+
+/* =====================================================
+   EMPTY STATE
+===================================================== */
+
+.header-notification-empty {
+    min-height: 205px;
+    padding: 25px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.header-notification-empty-icon {
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #fff8dc;
+    color: #bd9200;
+
+    border-radius: 50%;
+    margin-bottom: 13px;
+}
+
+.header-notification-empty h4 {
+    margin: 0;
+
+    font-size: 14px;
+    font-weight: 700;
+    color: #333333;
+}
+
+.header-notification-empty p {
+    max-width: 250px;
+    margin: 7px 0 0;
+
+    font-size: 11.5px;
+    line-height: 1.6;
+    color: #888888;
+}
+
+/* =====================================================
+   LOADING ANIMATION
+===================================================== */
+
+.header-notification-loader {
+    width: 25px;
+    height: 25px;
+
+    border: 3px solid #eeeeee;
+    border-top-color: #e0b52c;
+
+    border-radius: 50%;
+
+    animation: headerNotificationSpin 0.8s linear infinite;
+    margin-bottom: 12px;
+}
+
+@keyframes headerNotificationSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =====================================================
+   NOTIFICATION FOOTER
+===================================================== */
+
+.header-notification-footer {
+    display: flex;
+    align-items: stretch;
+
+    border-top: 1px solid #eeeeee;
+    background: #ffffff;
+
+    flex-shrink: 0;
+}
+
+.header-notification-footer button {
+    flex: 1;
+    width: 100%;
+
+    padding: 14px 10px;
+
+    border: none;
+    border-radius: 0;
+
+    background: #ffffff;
+    color: #a77d00;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.header-notification-footer button:hover {
+    background: #fff9e8;
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 900px) {
+    .common-header {
+        padding: 0 18px;
+    }
+}
+
+@media (max-width: 700px) {
+    .common-header {
+        min-height: 60px;
+        padding: 0 14px;
+    }
+
+    .header-left h1 {
+        font-size: 17px;
+    }
+
+    .header-right {
+        gap: 12px;
+    }
+
+    .header-notification-dropdown {
+        width: 340px;
+    }
+}
+
+@media (max-width: 500px) {
+    .header-user-details {
+        display: none;
+    }
+
+    .header-right {
+        gap: 10px;
+    }
+}
+
+@media (max-width: 400px) {
+    .header-notification-dropdown {
+        width: calc(100vw - 24px);
+    }
+}
+.common-header {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 75px;
+  padding: 12px 28px;
+  background: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  visibility: visible;
+  opacity: 1;
+  box-sizing: border-box;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.dashboard-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+}
+
+.dashboard-content {
+  flex: 1;
+  min-width: 0;
+}
+.header-only-layout {
+  width: 100%;
+  min-height: 100vh;
+  background: #f8f9fb;
+}
+
+.header-only-content {
+  width: 100%;
+  min-width: 0;
+}
+
+/* =====================================================
+   ADMIN HEADER THEME (follows the dashboard toggle)
+   Specificity is intentionally higher than the
+   ".dashboard-main:has(.admin-dashboard-content) .common-header"
+   rules in AdminSidebar.css so the toggle always wins.
+===================================================== */
+
+header.common-header.common-header--admin {
+  height: 64px;
+  min-height: 64px;
+  padding: 0 28px;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+header.common-header.common-header--admin .header-left h1,
+header.common-header.common-header--admin .header-user,
+header.common-header.common-header--admin .header-user-details strong,
+header.common-header.common-header--admin .header-user-details span {
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+header.common-header.common-header--admin .header-user {
+  padding: 5px 16px 5px 5px;
+  border-radius: 999px;
+}
+
+header.common-header.common-header--admin .header-user-icon {
+  background: linear-gradient(145deg, #ffb020, #ff7a18);
+  color: #1a1200;
+}
+
+/* ---------- DARK ---------- */
+
+header.common-header.common-header--admin[data-theme="dark"] {
+  background: rgba(6, 11, 36, 0.85);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  color-scheme: dark;
+}
+
+header.common-header.common-header--admin[data-theme="dark"] .header-left h1 {
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+header.common-header.common-header--admin[data-theme="dark"] .header-user {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+header.common-header.common-header--admin[data-theme="dark"] .header-user-details strong {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+header.common-header.common-header--admin[data-theme="dark"] .header-user-details span {
+  color: #7683ad;
+}
+
+/* ---------- LIGHT (light tone of the night header) ---------- */
+
+header.common-header.common-header--admin[data-theme="light"] {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(120, 135, 210, 0.22);
+  color: #0a0e24;
+  color-scheme: light;
+}
+
+header.common-header.common-header--admin[data-theme="light"] .header-left h1 {
+  color: #0a0e24;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+header.common-header.common-header--admin[data-theme="light"] .header-user {
+  background: rgba(109, 125, 255, 0.08);
+  border: 1px solid rgba(120, 135, 210, 0.25);
+}
+
+header.common-header.common-header--admin[data-theme="light"] .header-user-details strong {
+  color: #0a0e24;
+  font-weight: 500;
+}
+
+header.common-header.common-header--admin[data-theme="light"] .header-user-details span {
+  color: #4a5478;
+}
+
+/* =====================================================
+   COMPACT USER PILL (admin header)
+===================================================== */
+
+header.common-header.common-header--admin .header-user {
+  gap: 8px;
+  padding: 3px 12px 3px 3px;
+}
+
+header.common-header.common-header--admin .header-user-icon {
+  width: 28px;
+  height: 28px;
+  font-size: 12px;
+}
+
+header.common-header.common-header--admin .header-user-details strong {
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+header.common-header.common-header--admin .header-user-details span {
+  margin-top: 1px;
+  font-size: 9px;
+  line-height: 1.2;
+}
+
+/* =====================================================
+   THEME SWITCH (sun / moon) - lives in the header
+===================================================== */
+
+.header-theme-switch {
+  position: relative;
+  width: 56px;
+  height: 30px;
+  padding: 0;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.header-theme-switch:focus-visible {
+  outline: 2px solid #ffb020;
+  outline-offset: 3px;
+}
+
+.header-theme-switch-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffb020;
+  transition: transform 0.25s ease;
+}
+
+.header-theme-switch-icon {
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  margin-top: -11px;
+  display: grid;
+  place-items: center;
+  transition: color 0.25s ease;
+}
+
+.header-theme-switch-sun {
+  left: 3px;
+}
+
+.header-theme-switch-moon {
+  right: 3px;
+}
+
+header.common-header--admin[data-theme="dark"] .header-theme-switch {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+header.common-header--admin[data-theme="dark"] .header-theme-switch-thumb {
+  transform: translateX(26px);
+}
+
+header.common-header--admin[data-theme="dark"] .header-theme-switch-sun {
+  color: #7683ad;
+}
+
+header.common-header--admin[data-theme="dark"] .header-theme-switch-moon {
+  color: #1a1200;
+}
+
+header.common-header--admin[data-theme="light"] .header-theme-switch {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(120, 135, 210, 0.3);
+}
+
+header.common-header--admin[data-theme="light"] .header-theme-switch-sun {
+  color: #1a1200;
+}
+
+header.common-header--admin[data-theme="light"] .header-theme-switch-moon {
+  color: #4a5478;
+}
+
+/* =====================================================
+   DARK THEME FOR THE OTHER ADMIN PAGES
+   (Employees, Projects, Attendance, Accounts, CRM, Reports ...)
+   Header.tsx marks every white / light-grey element with data-dk,
+   so all cards share the same dark blue as the dashboard.
+===================================================== */
+
+html[data-admin-theme="dark"] .dashboard-page:not(:has(.admin-dashboard-content)),
+html[data-admin-theme="dark"] .dashboard-main:not(:has(.admin-dashboard-content)) {
+  background: linear-gradient(160deg, #060c24 0%, #0a1440 55%, #060b26 100%);
+  color: #e8ecff;
+  color-scheme: dark;
+}
+
+html[data-admin-theme="dark"] .dashboard-main:not(:has(.admin-dashboard-content)) .dashboard-content {
+  background: transparent;
+  color: #e8ecff;
+}
+
+/* main cards: same blue everywhere */
+html[data-admin-theme="dark"] [data-dk="surface"] {
+  background: #111a48 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 16px 34px -22px rgba(0, 0, 0, 0.75) !important;
+}
+
+/* cards / fields nested inside a card: one step lighter */
+html[data-admin-theme="dark"] [data-dk="inner"] {
+  background: #18235a !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+/* page-wide white wrappers and table internals show the backdrop */
+html[data-admin-theme="dark"] [data-dk="clear"],
+html[data-admin-theme="dark"] [data-dk="row"] {
+  background: transparent !important;
+}
+
+html[data-admin-theme="dark"] [data-dk="th"] {
+  background: rgba(255, 255, 255, 0.07) !important;
+}
+
+/* progress tracks and thin bars */
+html[data-admin-theme="dark"] [data-dk="track"] {
+  background: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* light borders and dividers */
+html[data-admin-theme="dark"] [data-dk-bd] {
+  border-color: rgba(255, 255, 255, 0.13) !important;
+}
+
+/* text that was dark on a white card */
+html[data-admin-theme="dark"] [data-dk-fg] {
+  color: var(--dk-fg) !important;
+}
+
+html[data-admin-theme="dark"] text[data-dk-fg],
+html[data-admin-theme="dark"] tspan[data-dk-fg] {
+  fill: var(--dk-fg) !important;
+}
+
+html[data-admin-theme="dark"] .dashboard-content tbody tr:hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+html[data-admin-theme="dark"] .dashboard-content :is(input, select, textarea) {
+  color-scheme: dark;
+}
+
+html[data-admin-theme="dark"] .dashboard-content ::placeholder {
+  color: #8f9bc4 !important;
+}
+
+html[data-admin-theme="dark"] .dashboard-content select option {
+  background: #0f1740;
+  color: #e8ecff;
+}
+
+
+/* =====================================================
+   ADMIN HEADER - FIXED CIRCULAR ORANGE USER ICON
+   Keeps the orange initial/avatar perfectly circular.
+===================================================== */
+
+header.common-header.common-header--admin .header-user-icon {
+  width: 28px !important;
+  min-width: 28px !important;
+  max-width: 28px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  max-height: 28px !important;
+  flex: 0 0 28px !important;
+  aspect-ratio: 1 / 1;
+  box-sizing: border-box;
+  padding: 0;
+  border-radius: 50% !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  line-height: 1;
+}
+
+/* =====================================================
+   EMPLOYEE PORTAL - SIDEBAR & HEADER ALIGNMENT FIX
+===================================================== */
+
+.employee-dashboard {
+    --employee-topbar-height: 83px;
+}
+
+/* Sidebar top section */
+.employee-dashboard > aside.employee-sidebar > .employee-sidebar-logo {
+    height: var(--employee-topbar-height) !important;
+    min-height: var(--employee-topbar-height) !important;
+    max-height: var(--employee-topbar-height) !important;
+    flex: 0 0 var(--employee-topbar-height) !important;
+
+    box-sizing: border-box !important;
+    margin: 0 !important;
+
+    display: flex;
+    align-items: center;
+
+    border-bottom: 1px solid #e5e7eb;
+}
+
+/* Main header */
+.employee-dashboard > main.employee-main > header.common-header:not(.common-header--admin) {
+    height: var(--employee-topbar-height) !important;
+    min-height: var(--employee-topbar-height) !important;
+    max-height: var(--employee-topbar-height) !important;
+    flex: 0 0 var(--employee-topbar-height) !important;
+
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 0 28px !important;
+
+    display: flex;
+    align-items: center;
+
+    border-bottom: 1px solid #e5e7eb;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+    .employee-dashboard {
+        --employee-topbar-height: 83px;
+    }
+
+    .employee-dashboard > main.employee-main > header.common-header:not(.common-header--admin) {
+        padding: 0 14px !important;
+    }
+}
+/* EMPLOYEE PORTAL - FIXED HEADER */
+.employee-dashboard > .employee-main {
+    position: relative;
+    min-width: 0;
+}
+
+.employee-dashboard > .employee-main > header.common-header:not(.common-header--admin) {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+
+    width: calc(100% - 245px) !important;
+    height: 83px !important;
+    min-height: 83px !important;
+    max-height: 83px !important;
+
+    box-sizing: border-box;
+    z-index: 1000 !important;
+    flex-shrink: 0;
+}
+
+/* Keep page content below the fixed header */
+.employee-dashboard > .employee-main > .employee-content {
+    padding-top: 83px;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+    .employee-dashboard > .employee-main > header.common-header:not(.common-header--admin) {
+        width: 100% !important;
+        left: 0 !important;
+        right: auto !important;
+    }
+}

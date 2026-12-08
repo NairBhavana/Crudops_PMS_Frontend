@@ -1,0 +1,777 @@
+/* =========================================
+   Office PMS Login
+   Theme:
+   Yellow + White = Dominant
+   Black = Accent
+   Crimson = Action
+========================================= */
+
+* {
+    box-sizing: border-box;
+  }
+  
+  .login-page {
+    min-height: 100vh;
+  
+    background: #ffffff;
+  
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  
+    padding: 30px;
+  
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  
+  
+  /* =========================================
+     Main Login Container
+  ========================================= */
+  
+  .login-container {
+    width: 100%;
+    max-width: 1000px;
+  
+    min-height: 560px;
+  
+    background: #ffffff;
+  
+    display: flex;
+  
+    border-radius: 14px;
+  
+    overflow: hidden;
+  
+    border: 1px solid #e5e5e5;
+  
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+  }
+  
+  
+  /* =========================================
+     LEFT SIDE
+     Yellow Dominant
+  ========================================= */
+  
+  .login-left {
+    width: 50%;
+  
+    background: #f5c400;
+  
+    color: #111111;
+  
+    padding: 50px;
+  
+    display: flex;
+    flex-direction: column;
+  
+    justify-content: space-between;
+  
+    border-right: 5px solid #111111;
+  }
+  
+  
+  /* =========================================
+     Brand
+  ========================================= */
+  
+  .brand {
+    text-align: left;
+  }
+  
+  
+  /* PMS Icon */
+  
+  .brand-icon {
+    display: inline-flex;
+  
+    align-items: center;
+    justify-content: center;
+  
+    width: 65px;
+    height: 65px;
+  
+    background: #111111;
+  
+    color: #f5c400;
+  
+    border-radius: 10px;
+  
+    font-size: 18px;
+  
+    font-weight: bold;
+  
+    margin-bottom: 18px;
+  }
+  
+  
+  /* Office PMS */
+  
+  .brand h1 {
+    margin: 0;
+  
+    font-size: 32px;
+  
+    color: #111111;
+  
+    font-weight: 700;
+  }
+  
+  
+  /* Subtitle */
+  
+  .brand p {
+    margin-top: 8px;
+  
+    color: #222222;
+  
+    font-size: 14px;
+  
+    font-weight: 600;
+  }
+  
+  
+  /* =========================================
+     Description
+  ========================================= */
+  
+  .login-description h2 {
+    color: #111111;
+  
+    font-size: 25px;
+  
+    margin-bottom: 12px;
+  
+    font-weight: 700;
+  }
+  
+  .login-description p {
+    color: #222222;
+  
+    line-height: 1.7;
+  
+    font-size: 14px;
+  
+    max-width: 400px;
+  
+    margin: 0;
+  }
+  
+  
+  /* =========================================
+     RIGHT SIDE
+     White Dominant
+  ========================================= */
+  
+  .login-right {
+    width: 50%;
+  
+    background: #ffffff;
+  
+    display: flex;
+  
+    justify-content: center;
+    align-items: center;
+  
+    padding: 45px;
+  }
+  
+  
+  /* =========================================
+     Login Box
+  ========================================= */
+  
+  .login-box {
+    width: 100%;
+  
+    max-width: 380px;
+  
+    margin: 0 auto;
+  }
+  
+  
+  /* Login Heading */
+  
+  .login-box h2 {
+    margin: 0;
+  
+    color: #111111;
+  
+    font-size: 30px;
+  
+    font-weight: 700;
+  }
+  
+  
+  /* Subtitle */
+  
+  .login-subtitle {
+    margin-top: 8px;
+  
+    margin-bottom: 30px;
+  
+    color: #777777;
+  
+    font-size: 14px;
+  }
+  
+  
+  /* =========================================
+     Form
+  ========================================= */
+  
+  .login-form-group {
+    margin-bottom: 20px;
+  }
+  
+  
+  /* Labels */
+  
+  .login-form-group label {
+    display: block;
+  
+    margin-bottom: 8px;
+  
+    color: #111111;
+  
+    font-size: 14px;
+  
+    font-weight: bold;
+  }
+  
+  
+  /* Inputs */
+  
+  .login-form-group input {
+    width: 100%;
+  
+    padding: 13px 14px;
+  
+    border: 1px solid #cccccc;
+  
+    border-radius: 6px;
+  
+    background: #ffffff;
+  
+    color: #111111;
+  
+    font-size: 14px;
+  
+    outline: none;
+  
+    transition: 0.2s;
+  }
+  
+  
+  /* Input Focus */
+  
+  .login-form-group input:focus {
+    border: 2px solid #f5c400;
+  
+    box-shadow: 0 0 0 3px rgba(245, 196, 0, 0.15);
+  }
+  
+  
+  /* =========================================
+     Login Options
+  ========================================= */
+  
+  .login-options {
+    display: flex;
+  
+    justify-content: space-between;
+  
+    align-items: center;
+  
+    margin-bottom: 25px;
+  
+    font-size: 13px;
+  
+    gap: 10px;
+  }
+  
+  
+  /* Remember Me */
+  
+  .remember-me {
+    display: flex;
+  
+    align-items: center;
+  
+    gap: 7px;
+  
+    color: #444444;
+  
+    cursor: pointer;
+  
+    white-space: nowrap;
+  }
+  
+  .remember-me input {
+    accent-color: #f5c400;
+  
+    cursor: pointer;
+  }
+  
+  
+  /* Forgot Password */
+  
+  .forgot-password {
+    border: none;
+  
+    background: transparent;
+  
+    color: #b00020;
+  
+    font-size: 13px;
+  
+    cursor: pointer;
+  
+    padding: 0;
+  }
+  
+  .forgot-password:hover {
+    text-decoration: underline;
+  }
+  
+  
+  /* =========================================
+     Login Button
+     Crimson Accent
+  ========================================= */
+  
+  .login-button {
+    width: 100%;
+  
+    padding: 13px;
+  
+    background: #111111;
+  
+    color: #f5c400;
+  
+    border: 2px solid #111111;
+  
+    border-radius: 6px;
+  
+    font-size: 15px;
+  
+    font-weight: bold;
+  
+    cursor: pointer;
+  
+    transition: 0.2s;
+  }
+  
+  .login-button:hover {
+    background: #f5c400;
+  
+    color: #111111;
+  
+    border-color: #111111;
+  
+    transform: translateY(-1px);
+  } 
+  
+
+  
+  
+  /* =========================================
+     Footer
+  ========================================= */
+  
+  .login-footer {
+    display: flex;
+  
+    justify-content: center;
+  
+    gap: 8px;
+  
+    margin-top: 30px;
+  
+    padding-top: 18px;
+  
+    border-top: 1px solid #eeeeee;
+  
+    color: #888888;
+  
+    font-size: 12px;
+  }
+  
+  
+  /* =========================================
+     TABLET RESPONSIVE
+  ========================================= */
+  
+  @media (max-width: 900px) {
+  
+    .login-page {
+      padding: 20px;
+    }
+  
+    .login-container {
+      max-width: 750px;
+    }
+  
+    .login-left {
+      padding: 40px;
+    }
+  
+    .login-right {
+      padding: 40px;
+    }
+  
+    .brand h1 {
+      font-size: 28px;
+    }
+  
+    .login-description h2 {
+      font-size: 22px;
+    }
+  
+    .login-box h2 {
+      font-size: 27px;
+    }
+  }
+  
+  
+  /* =========================================
+     MOBILE RESPONSIVE
+  ========================================= */
+  
+  @media (max-width: 700px) {
+  
+    .login-page {
+      min-height: 100vh;
+  
+      padding: 20px;
+  
+      display: flex;
+  
+      justify-content: center;
+  
+      align-items: flex-start;
+    }
+  
+  
+    /* Main Container */
+  
+    .login-container {
+      width: 100%;
+  
+      max-width: 450px;
+  
+      min-height: auto;
+  
+      margin: 0 auto;
+  
+      display: flex;
+  
+      flex-direction: column;
+  
+      border-radius: 12px;
+    }
+  
+  
+    /* =========================================
+       Mobile Yellow Section
+    ========================================= */
+  
+    .login-left {
+      width: 100%;
+  
+      min-height: auto;
+  
+      padding: 30px 25px;
+  
+      border-right: none;
+  
+      border-bottom: 5px solid #111111;
+    }
+  
+  
+    /* Center Brand */
+  
+    .brand {
+      text-align: center;
+    }
+  
+  
+    /* Smaller PMS Icon */
+  
+    .brand-icon {
+      width: 55px;
+  
+      height: 55px;
+  
+      margin-bottom: 12px;
+  
+      font-size: 16px;
+    }
+  
+  
+    /* Office PMS */
+  
+    .brand h1 {
+      font-size: 26px;
+    }
+  
+  
+    .brand p {
+      font-size: 13px;
+    }
+  
+  
+    /* Hide Description */
+  
+    .login-description {
+      display: none;
+    }
+  
+  
+    /* =========================================
+       Mobile White Section
+    ========================================= */
+  
+    .login-right {
+      width: 100%;
+  
+      padding: 35px 30px;
+  
+      display: flex;
+  
+      justify-content: center;
+    }
+  
+  
+    /* Login Box */
+  
+    .login-box {
+      width: 100%;
+  
+      max-width: 360px;
+  
+      margin: 0 auto;
+    }
+  
+  
+    /* Login Heading */
+  
+    .login-box h2 {
+      font-size: 26px;
+    }
+  
+  
+    /* =========================================
+       Mobile Inputs
+    ========================================= */
+  
+    .login-form-group {
+      margin-bottom: 18px;
+    }
+  
+    .login-form-group input {
+      width: 100%;
+  
+      padding: 13px;
+    }
+  
+  
+    /* =========================================
+       Mobile Options
+    ========================================= */
+  
+    .login-options {
+      width: 100%;
+  
+      display: flex;
+  
+      justify-content: space-between;
+  
+      align-items: center;
+  
+      gap: 10px;
+    }
+  
+  
+    /* =========================================
+       Mobile Login Button
+    ========================================= */
+  
+    .login-button {
+      width: 100%;
+  
+      padding: 14px;
+    }
+  
+  
+    /* =========================================
+       Mobile Footer
+    ========================================= */
+  
+    .login-footer {
+      width: 100%;
+  
+      justify-content: center;
+  
+      margin-top: 25px;
+    }
+  }
+  
+  
+  /* =========================================
+     SMALL MOBILE DEVICES
+  ========================================= */
+  
+  @media (max-width: 400px) {
+  
+    .login-page {
+      padding: 15px;
+    }
+  
+  
+    .login-container {
+      width: 100%;
+  
+      max-width: 100%;
+    }
+  
+  
+    /* Yellow Section */
+  
+    .login-left {
+      padding: 25px 20px;
+    }
+  
+  
+    /* White Section */
+  
+    .login-right {
+      padding: 30px 20px;
+    }
+  
+  
+    /* Login Box */
+  
+    .login-box {
+      max-width: 100%;
+    }
+  
+  
+    /* Brand */
+  
+    .brand h1 {
+      font-size: 23px;
+    }
+  
+    .brand p {
+      font-size: 12px;
+    }
+  
+  
+    /* Login */
+  
+    .login-box h2 {
+      font-size: 24px;
+    }
+  
+  
+    /* Options */
+  
+    .login-options {
+      flex-wrap: wrap;
+  
+      justify-content: space-between;
+    }
+  
+  
+    /* Footer */
+  
+    .login-footer {
+      font-size: 11px;
+    }
+  }
+  
+  
+  /* =========================================
+     EXTRA SMALL DEVICES
+  ========================================= */
+  
+  @media (max-width: 340px) {
+  
+    .login-page {
+      padding: 10px;
+    }
+  
+    .login-left {
+      padding: 22px 15px;
+    }
+  
+    .login-right {
+      padding: 25px 15px;
+    }
+  
+    .brand h1 {
+      font-size: 21px;
+    }
+  
+    .login-box h2 {
+      font-size: 22px;
+    }
+  
+    .login-options {
+      flex-direction: column;
+  
+      align-items: flex-start;
+    }
+  
+    .forgot-password {
+      margin-top: 4px;
+    }
+  }
+
+
+/* ================================
+   ACTIVATE ACCOUNT
+================================ */
+
+.activate-account-link {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #e5e7eb;
+  text-align: center;
+}
+
+.activate-account-link span {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.activate-account-link button {
+  width: 100%;
+  height: 42px;
+
+  background: #ffffff;
+  color: #6c4df6;
+
+  border: 1px solid #f4c430;
+  border-radius: 7px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.activate-account-link button:hover {
+  background: #6c4df6;
+  color: #ffffff;
+}
+
+.activate-account-link button:active {
+  transform: scale(0.98);
+}

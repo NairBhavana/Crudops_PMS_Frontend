@@ -1,0 +1,161 @@
+/* Light theme for the Client Project Details page (pd-* classes) */
+
+/* Page background */
+body:has(.pd-overview-hero, .pd-task-table, [class*="cpd-"]),
+main[class*="pd-"],
+main:has([class*="pd-"]) {
+    color-scheme: light !important;
+    background: #ffffff !important;
+    color: #292929;
+}
+
+/* Sections, cards and panels */
+main .pd-overview-hero,
+main .pd-overview-detail,
+main .pd-progress-section,
+main .pd-task-overview-panel,
+main .pd-chart-panel,
+main .pd-task-count-row > div,
+main .pd-task-table-wrapper,
+main .pd-task-table,
+main .pd-task-table tr,
+main .pd-task-table td,
+main [class*="section-card"],
+main [class*="pd-card"],
+main [class*="pd-tabs"] {
+    background: #ffffff !important;
+    border-color: #e5eaf2 !important;
+}
+
+main .pd-task-table th {
+    background: #f8f9fb !important;
+    color: #4b5568 !important;
+    border-color: #e5eaf2 !important;
+}
+
+main .pd-donut-inner {
+    background: #ffffff !important;
+}
+
+/* Headings and main text */
+main h1,
+main h2,
+main h3,
+main .pd-detail-heading span,
+main .pd-detail-main-value,
+main .pd-donut-inner strong,
+main .pd-chart-legend strong,
+main .pd-task-count-row strong,
+main .pd-task-table td,
+main .pd-task-table td strong {
+    color: #263247 !important;
+}
+
+/* Secondary text */
+main .pd-overview-content p,
+main .pd-task-overview-heading p,
+main .pd-detail-main-value span,
+main .pd-donut-inner span,
+main .pd-chart-legend span,
+main .pd-task-count-row span {
+    color: #68758a !important;
+}
+
+/* Assigned member chips */
+main .pd-member-name-list span {
+    background: #f4f6f9 !important;
+    color: #344563 !important;
+}
+
+/* Header section: title, "Updated" time and Print button */
+main > header,
+main [class*="header"],
+main [class*="topbar"],
+main [class*="toolbar"],
+main [class*="updated"] {
+    background: #ffffff !important;
+    border-color: #e5eaf2 !important;
+    box-shadow: none !important;
+}
+
+main [class*="header"] p,
+main [class*="header"] span,
+main [class*="header"] small,
+main [class*="updated"] {
+    color: #68758a !important;
+}
+
+main [class*="header"] button,
+main [class*="toolbar"] button,
+main [class*="actions"] button {
+    background: #ffffff !important;
+    color: #344563 !important;
+    border: 1px solid #dfe4ec !important;
+}
+
+main [class*="header"] button:hover,
+main [class*="toolbar"] button:hover,
+main [class*="actions"] button:hover {
+    background: #fffaf0 !important;
+    border-color: #dfbf4e !important;
+}
+
+main [class*="header"] button span {
+    color: inherit !important;
+}
+
+/* Project Overview text card */
+main .pd-overview-hero,
+main .pd-overview-top,
+main .pd-overview-content {
+    background: #ffffff !important;
+}
+
+main .pd-overview-content {
+    padding: 16px 20px;
+    border: 1px solid #e5eaf2 !important;
+    border-radius: 14px;
+}
+
+main .pd-overview-hero::before,
+main .pd-overview-hero::after,
+main .pd-overview-content::before,
+main .pd-overview-content::after {
+    display: none !important;
+}
+
+main .pd-overview-content h2 {
+    color: #263247 !important;
+}
+
+main .pd-overview-content p {
+    color: #68758a !important;
+}
+
+main .pd-eyebrow {
+    background: transparent !important;
+    color: #8a7a43 !important;
+}
+
+/* Top right: remove the dark box around "Updated" and Print */
+main *:has(.lucide-printer) {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+main *:has(.lucide-printer)::before,
+main *:has(.lucide-printer)::after {
+    display: none !important;
+}
+
+main *:has(> button .lucide-printer),
+main *:has(> button .lucide-printer) > :not(button) {
+    color: #68758a !important;
+}
+
+main button:has(.lucide-printer) {
+    background: #ffffff !important;
+    color: #344563 !important;
+    border: 1px solid #dfe4ec !important;
+}
