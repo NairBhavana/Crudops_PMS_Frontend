@@ -18,8 +18,6 @@ import {
     Pencil,
     X,
     FileText,
-    Upload,
-    CircleDollarSign,
 } from "lucide-react";
 
 import { API_URLS, getAuthHeaders } from "../api";
@@ -143,19 +141,6 @@ interface ThirdPartyInvoice {
 /**
  * Extra work requested by the client after the quote was fixed.
  */
-interface AccountActionTarget {
-    kind: "milestone" | "requirement" | "entry";
-    id: number;
-    label: string;
-    balance: number;
-}
-
-interface InvoiceActionTarget {
-    kind: "milestone" | "requirement" | "entry";
-    id: number;
-    label: string;
-}
-
 interface AccountTransaction {
     id: number;
     transaction_type: string;
@@ -206,7 +191,6 @@ interface PaymentInfo {
 /*  Helpers                                                                    */
 /* -------------------------------------------------------------------------- */
 
-const SUPPORTING_DOCUMENT_FIELD = "supporting_document";
 const ALLOWED_DOCUMENT_EXTENSIONS = [
     ".pdf",
     ".png",
@@ -347,10 +331,6 @@ function getMilestoneDisplayTitle(milestone: Pick<Milestone, "phase_number" | "t
         : (milestone.title || "Additional Milestone");
 }
 
-function getMilestoneHint(_phaseNumber: number): string {
-    return "";
-}
-
 function isPastDue(date: string | null | undefined): boolean {
     if (!date) return false;
 
@@ -428,69 +408,9 @@ function buildPaymentInfo(
     };
 }
 
-function PaymentBadge({ info }: { info: PaymentInfo }) {
-    const base: CSSProperties = {
-        display: "inline-block",
-        padding: "3px 9px",
-        borderRadius: "999px",
-        fontSize: "11px",
-        fontWeight: 700,
-        whiteSpace: "nowrap",
-    };
-
-    let main = { label: "Not Paid", background: "#f0f2f6", color: "#455166" };
-
-    if (info.state === "PAID") {
-        main = { label: "Paid", background: "#ecfdf3", color: "#027a48" };
-    } else if (info.state === "PARTIAL") {
-        main = { label: "Partly Paid", background: "#fff7e6", color: "#b7791f" };
-    } else if (info.overdue) {
-        main = { label: "Payment Due", background: "#fff1f0", color: "#b42318" };
-    }
-
-    return (
-        <span
-            style={{
-                display: "inline-flex",
-                flexWrap: "wrap",
-                gap: "5px",
-                alignItems: "center",
-            }}
-        >
-            <span
-                style={{
-                    ...base,
-                    background: main.background,
-                    color: main.color,
-                }}
-            >
-                {main.label}
-            </span>
-
-            {info.state === "PARTIAL" && info.overdue && (
-                <span
-                    style={{
-                        ...base,
-                        background: "#fff1f0",
-                        color: "#b42318",
-                    }}
-                >
-                    Balance Overdue
-                </span>
-            )}
-        </span>
-    );
-}
-
 /* -------------------------------------------------------------------------- */
 /*  Shared inline styles (Accounts page)                                       */
 /* -------------------------------------------------------------------------- */
-
-const sectionStyle: CSSProperties = {
-    marginBottom: "30px",
-    paddingBottom: "24px",
-    borderBottom: "1px solid #e9edf2",
-};
 
 const buttonStyle: CSSProperties = {
     border: "none",
@@ -554,25 +474,6 @@ const tableCellStyle: CSSProperties = {
     whiteSpace: "normal",
     overflowWrap: "anywhere",
     wordBreak: "break-word",
-};
-
-const summaryCardStyle: CSSProperties = {
-    padding: "14px 16px",
-    border: "1px solid #e5eaf2",
-    borderRadius: "10px",
-    background: "#fff",
-};
-
-const summaryLabelStyle: CSSProperties = {
-    display: "block",
-    fontSize: "11px",
-    color: "#8992a2",
-    marginBottom: "6px",
-};
-
-const summaryValueStyle: CSSProperties = {
-    fontSize: "17px",
-    color: "#253047",
 };
 
 const openDocument = (url?: string | null) => {
@@ -1478,16 +1379,6 @@ export function AccountsPage() {
     const [newMilestoneAmount, setNewMilestoneAmount] = useState("");
     const [newMilestoneDueDate, setNewMilestoneDueDate] = useState("");
     const [showOverdueDateForm, setShowOverdueDateForm] = useState(false);
-    const [paymentTarget, setPaymentTarget] = useState<AccountActionTarget | null>(null);
-    const [paymentAmount, setPaymentAmount] = useState("");
-    const [paymentDate, setPaymentDate] = useState(new Date().toISOString().slice(0, 10));
-    const [paymentDescription, setPaymentDescription] = useState("");
-    const [paymentBillFile, setPaymentBillFile] = useState<File | null>(null);
-    const [invoiceTarget, setInvoiceTarget] = useState<InvoiceActionTarget | null>(null);
-    const [invoiceDescription, setInvoiceDescription] = useState("");
-    const [invoiceDate, setInvoiceDate] = useState(new Date().toISOString().slice(0, 10));
-    const [invoiceDueDate, setInvoiceDueDate] = useState("");
-    const [invoiceFile, setInvoiceFile] = useState<File | null>(null);
 
     const [editOverdueDate, setEditOverdueDate] = useState("");
 
@@ -1686,7 +1577,7 @@ export function AccountsPage() {
                     item.transaction_date,
                     getStatus(item.transaction_type),
                     milestone ? getMilestoneDisplayTitle(milestone) : "",
-                    item.additional_requirement ?? "",
+                    String(item.additional_requirement ?? ""),
                     String(toNumber(item.amount)),
                     item.reference_number || "",
                     item.description || "",
@@ -1854,90 +1745,6 @@ export function AccountsPage() {
     useEffect(() => {
         setHistoryPage(0);
     }, [id]);
-
-    const openPaymentAction = (target: AccountActionTarget) => {
-        setPaymentTarget(target);
-        setPaymentAmount("");
-        setPaymentDate(new Date().toISOString().slice(0, 10));
-        setPaymentDescription("");
-        setPaymentBillFile(null);
-        setError("");
-    };
-
-    const submitPaymentAction = async (event: FormEvent<HTMLFormElement>) => {
-        event.preventDefault();
-        if (!paymentTarget) return;
-        const amount = Number(paymentAmount);
-        if (!Number.isFinite(amount) || amount <= 0 || amount > paymentTarget.balance + 0.005) {
-            setError(`Enter a payment greater than zero and no more than ₹${formatAmount(paymentTarget.balance)}.`);
-            return;
-        }
-        if (!paymentDate) { setError("Select a payment date."); return; }
-        try {
-            setSaving(true); setError(""); setSuccess("");
-            const form = new FormData();
-            let url = "";
-            if (paymentTarget.kind === "entry") {
-                url = `${accountsBase}entries/${paymentTarget.id}/payments/`;
-                form.append("amount", amount.toFixed(2));
-                form.append("payment_date", paymentDate);
-                form.append("description", paymentDescription);
-                if (paymentBillFile) form.append("bill_file", paymentBillFile);
-            } else {
-                url = `${accountsBase}transactions/`;
-                form.append("transaction_type", "PAYMENT");
-                form.append("amount", amount.toFixed(2));
-                form.append("transaction_date", paymentDate);
-                form.append("description", paymentDescription || `${paymentTarget.label} payment`);
-                if (paymentTarget.kind === "milestone") form.append("milestone", String(paymentTarget.id));
-                else form.append("additional_requirement", String(paymentTarget.id));
-                if (paymentBillFile) form.append("receipt_file", paymentBillFile);
-            }
-            const headers = { ...getAuthHeaders() } as Record<string, string>;
-            Object.keys(headers).forEach((key) => { if (key.toLowerCase() === "content-type") delete headers[key]; });
-            const response = await fetch(url, { method: "POST", headers, body: form });
-            const data = await response.json().catch(() => null);
-            if (!response.ok) throw new Error(getApiError(data, "Unable to record payment."));
-            setPaymentTarget(null);
-            setSuccess(`Payment of ₹${formatAmount(amount)} recorded successfully. A separate payment bill is available in the table.`);
-            await loadAccounts();
-        } catch (err) {
-            setError(err instanceof Error ? err.message : "Unable to record payment.");
-        } finally { setSaving(false); }
-    };
-
-    const openInvoiceAction = (target: InvoiceActionTarget) => {
-        setInvoiceTarget(target);
-        setInvoiceDescription("");
-        setInvoiceDate(new Date().toISOString().slice(0, 10));
-        setInvoiceDueDate("");
-        setInvoiceFile(null);
-        setError("");
-    };
-
-    const submitInvoiceAction = async (event: FormEvent<HTMLFormElement>) => {
-        event.preventDefault();
-        if (!invoiceTarget || !invoiceFile) { setError("Choose an invoice document to upload."); return; }
-        const form = new FormData();
-        form.append(invoiceTarget.kind === "milestone" ? "milestone" : invoiceTarget.kind === "requirement" ? "additional_requirement" : "entry", String(invoiceTarget.id));
-        form.append("description", invoiceDescription);
-        form.append("invoice_date", invoiceDate);
-        form.append("due_date", invoiceDueDate);
-        form.append("invoice_file", invoiceFile);
-        const headers = { ...getAuthHeaders() } as Record<string, string>;
-        Object.keys(headers).forEach((key) => { if (key.toLowerCase() === "content-type") delete headers[key]; });
-        try {
-            setSaving(true); setError(""); setSuccess("");
-            const response = await fetch(`${accountsBase}invoices/`, { method: "POST", headers, body: form });
-            const data = await response.json().catch(() => null);
-            if (!response.ok) throw new Error(getApiError(data, "Unable to upload invoice."));
-            setInvoiceTarget(null);
-            setSuccess("Invoice uploaded successfully.");
-            await loadAccounts();
-        } catch (err) {
-            setError(err instanceof Error ? err.message : "Unable to upload invoice.");
-        } finally { setSaving(false); }
-    };
 
     useEffect(() => {
         if (!isSuperAdmin) {

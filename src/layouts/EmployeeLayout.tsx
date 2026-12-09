@@ -1,5 +1,5 @@
 
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 import EmployeeSidebar from "../employee/EmployeeSidebar";
 import Header from "../components/Header";
 

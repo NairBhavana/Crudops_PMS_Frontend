@@ -1,5 +1,6 @@
 
-import { ReactNode, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import type { ReactNode } from "react";
 import AdminSidebar from "../admin/AdminSidebar";
 import Header from "../components/Header";
 

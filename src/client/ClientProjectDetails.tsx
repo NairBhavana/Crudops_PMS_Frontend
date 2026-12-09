@@ -3,15 +3,12 @@ import type { CSSProperties, ReactNode } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
     ArrowLeft,
-    Printer,
     Users,
     CalendarDays,
     ChartNoAxesColumn,
     ClipboardList,
     ListTodo,
     FileText,
-    RefreshCw,
-    Wallet,
     FolderOpen,
     KeyRound,
     Receipt,
@@ -773,7 +770,6 @@ function ClientProjectDetails() {
     const navigate = useNavigate();
 
     const [activeTab, setActiveTab] = useState<TabKey>("details");
-    const [entriesPage, setEntriesPage] = useState(1);
     const [requirementsPage, setRequirementsPage] = useState(1);
     const [accountMilestonesPage, setAccountMilestonesPage] = useState(1);
     const [historyPage, setHistoryPage] = useState(1);
@@ -790,7 +786,6 @@ function ClientProjectDetails() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [sectionErrors, setSectionErrors] = useState<Record<string, string>>({});
-    const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
 
     const loadDetails = useCallback(
         async (silent = false) => {
@@ -909,7 +904,6 @@ function ClientProjectDetails() {
             }
 
             setSectionErrors(newSectionErrors);
-            setLastUpdated(new Date());
 
             if (!silent) setLoading(false);
         },
@@ -1070,15 +1064,7 @@ function ClientProjectDetails() {
 
     const formatHours = (value: number) => value.toFixed(2);
 
-    const handlePrint = () => {
-        document.body.classList.add("printing-project-details");
-        window.print();
-
-        window.setTimeout(
-            () => document.body.classList.remove("printing-project-details"),
-            500
-        );
-    };
+    
 
     const renderCredentialFields = (fields: CredentialRecord["fields"]) => {
         const fieldList: CredentialField[] = Array.isArray(fields)
@@ -1161,57 +1147,6 @@ function ClientProjectDetails() {
         );
     };
 
-    const renderPayments = (payments?: AccountPayment[]) => {
-        if (!payments?.length) {
-            return (
-                <span style={{ color: "#98a0ad", fontSize: "12px" }}>
-                    No payments recorded
-                </span>
-            );
-        }
-
-        return (
-            <div style={{ display: "grid", gap: "8px", marginTop: "10px" }}>
-                {payments.map((payment) => (
-                    <div
-                        key={payment.id}
-                        style={{
-                            display: "flex",
-                            justifyContent: "space-between",
-                            alignItems: "center",
-                            gap: "12px",
-                            flexWrap: "wrap",
-                            padding: "10px",
-                            background: "#fafafa",
-                            borderRadius: "8px",
-                            fontSize: "12px",
-                        }}
-                    >
-                        <div>
-                            <strong style={{ color: "#263247" }}>
-                                ₹{formatAmount(payment.amount)}
-                            </strong>
-                            <span style={{ color: "#788397", marginLeft: "9px" }}>
-                                {formatDate(payment.payment_date)}
-                            </span>
-                            {payment.description && (
-                                <p style={{ margin: "4px 0 0", color: "#788397" }}>
-                                    {payment.description}
-                                </p>
-                            )}
-                        </div>
-
-                        {payment.bill_url && (
-                            <DocumentButton
-                                url={payment.bill_url}
-                                name={payment.bill_name || "Payment bill"}
-                            />
-                        )}
-                    </div>
-                ))}
-            </div>
-        );
-    };
 
     if (loading) {
         return (

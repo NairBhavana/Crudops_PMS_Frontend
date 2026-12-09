@@ -310,7 +310,7 @@ export default function CompanyAccounts() {
     const exportTable = (section: Section) => {
         const wb = XLSX.utils.book_new();
         let rows: Record<string, string | number>[] = [];
-        let sheetName = section;
+        let sheetName: string = section;
         if (section === "income") {
             rows = incomeRows.map(r => ({ Project: r.projectName, Title: r.title, Description: r.description, Date: r.date, "Due Date": r.dueDate, Amount: r.amount, Paid: r.paid, Balance: r.balance }));
             sheetName = "Income";
@@ -368,9 +368,16 @@ export default function CompanyAccounts() {
     if (loading) return <main className="pa-page"><div className="pa-loading"><RefreshCw className="pa-spin" /> Loading company accounts...</div></main>;
 
     return <main className="pa-page">
-        <header className="pa-header">
-            <div className="pa-title"></div>
-        </header>
+    <header className="pa-header">
+        <div className="pa-title"></div>
+        <button
+            type="button"
+            className="pa-secondary"
+            onClick={exportSheet}
+        >
+        <Download size={15} /> Export All
+        </button>
+    </header>
 
         {error && <div className="pa-alert error">{error}<button type="button" onClick={() => setError("")}><X size={15} /></button></div>}
         {success && <div className="pa-alert success">{success}<button type="button" onClick={() => setSuccess("")}><X size={15} /></button></div>}

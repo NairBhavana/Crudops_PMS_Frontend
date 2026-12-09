@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import {
     Download,
@@ -123,7 +122,6 @@ function PaySlip() {
     const [error, setError] = useState("");
 
     const latestAvailableMonth = getLatestAvailableMonth();
-    const currentMonthAvailable = isMonthAvailable(getCurrentMonth());
 
     const fetchPaySlip = async () => {
         if (!selectedMonth) {

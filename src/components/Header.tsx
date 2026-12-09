@@ -1,5 +1,5 @@
 
-import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Bell, Moon, Sun, X } from "lucide-react";
 import { API_URLS, getAuthHeaders } from "../api";
@@ -641,6 +641,60 @@ function Header() {
       </div>
 
       <div className="header-right">
+        {/* NOTIFICATION BUTTON: EMPLOYEE AND MANAGER ONLY */}
+        {canViewNotifications && (
+          <button
+            ref={buttonRef}
+            type="button"
+            className="header-notification-button"
+            onClick={handleNotificationClick}
+            aria-label={`Notifications${unreadCount > 0 ? `, ${unreadCount} unread` : ""}`}
+            aria-expanded={showNotifications}
+            aria-haspopup="dialog"
+            title="Notifications"
+            style={{
+              position: "relative",
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              width: 38,
+              height: 38,
+              padding: 0,
+              border: "1px solid var(--header-border, #e5e7eb)",
+              borderRadius: "50%",
+              background: "transparent",
+              color: "inherit",
+              cursor: "pointer",
+              flexShrink: 0,
+            }}
+          >
+            <Bell size={19} />
+            {unreadCount > 0 && (
+              <span
+                className="header-notification-badge"
+                style={{
+                  position: "absolute",
+                  top: -3,
+                  right: -3,
+                  minWidth: 17,
+                  height: 17,
+                  padding: "0 4px",
+                  borderRadius: 999,
+                  background: "#ef4444",
+                  color: "#ffffff",
+                  fontSize: 10,
+                  fontWeight: 700,
+                  lineHeight: "17px",
+                  textAlign: "center",
+                  boxSizing: "border-box",
+                }}
+              >
+                {unreadCount > 99 ? "99+" : unreadCount}
+              </span>
+            )}
+          </button>
+        )}
+
         {/* THEME TOGGLE: ADMIN PORTAL ONLY */}
         {isAdminPortal && (
           <button
