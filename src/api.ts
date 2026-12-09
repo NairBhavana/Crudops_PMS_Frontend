@@ -1,4 +1,10 @@
-export const BASE_URL = "http://127.0.0.1:8000/api";
+
+const API_BASE_URL = (
+    import.meta.env.VITE_API_BASE_URL ||
+    "http://127.0.0.1:8000/api"
+).replace(/\/+$/, "");
+
+export const BASE_URL = API_BASE_URL;
 
 export const API_URLS = {
     LOGIN: `${BASE_URL}/accounts/login/`,
@@ -65,10 +71,8 @@ export const API_URLS = {
         `${BASE_URL}/notifications/${notificationId}/read/`,
 
     // Projects
-    // Admin / Manager project endpoint
     PROJECTS: `${BASE_URL}/projects/`,
 
-    // Employee-specific assigned projects endpoint
     MY_PROJECTS: `${BASE_URL}/projects/my-projects/`,
 
     // Project Agreement Vault
@@ -99,7 +103,6 @@ export const API_URLS = {
 const getStoredToken = (): string => {
     const token = localStorage.getItem("token");
 
-    // Guard against values like "null" / "undefined" saved by mistake.
     if (!token || token === "null" || token === "undefined") {
         return "";
     }
@@ -119,8 +122,6 @@ export const clearSession = () => {
 
 let isRedirectingToLogin = false;
 
-// Called when the server rejects the token (401): the saved session is
-// stale or invalid, so clear it and send the user back to the login page.
 export const handleUnauthorized = () => {
     clearSession();
 
@@ -134,8 +135,6 @@ export const handleUnauthorized = () => {
 // Authentication headers
 // ---------------------------------------------------------------------------
 
-// Authorization is only added when a token really exists, so the server never
-// receives "Token null".
 export const getAuthHeaders = (): Record<string, string> => {
     const token = getStoredToken();
 
@@ -164,8 +163,7 @@ export const getMultipartHeaders = (): Record<string, string> => {
 };
 
 // ---------------------------------------------------------------------------
-// authFetch: use this instead of fetch() for every authenticated request.
-// It adds the right headers and handles an expired/invalid token (401).
+// authFetch
 // ---------------------------------------------------------------------------
 
 export const authFetch = async (
