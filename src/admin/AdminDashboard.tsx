@@ -79,13 +79,7 @@ const getProjectStatusLabel = (status: string) => {
   return status || "Unknown";
 };
 
-const formatToday = () =>
-  new Date().toLocaleDateString("en-IN", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
+
 
 const parseDate = (value?: string | null) => {
   if (!value) return null;
@@ -172,7 +166,6 @@ const AdminDashboard: React.FC = () => {
   const [leaveError, setLeaveError] = useState("");
   const [leaveActionId, setLeaveActionId] = useState<number | null>(null);
 
-  const [currentDate, setCurrentDate] = useState(formatToday());
 
   const [theme, setTheme] = useState<DashboardTheme>(() => {
     const savedTheme = localStorage.getItem("admin_dashboard_theme");
@@ -370,12 +363,6 @@ const AdminDashboard: React.FC = () => {
     } else {
       setLeaveLoading(false);
     }
-
-    const timer = window.setInterval(() => {
-      setCurrentDate(formatToday());
-    }, 60000);
-
-    return () => window.clearInterval(timer);
   }, []);
 
   // =====================================================
